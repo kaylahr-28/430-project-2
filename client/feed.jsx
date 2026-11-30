@@ -8,7 +8,7 @@ const socket = io();
 
 const FeedHeader = (props) => {
     return (
-        <h1 className='has-text-warning is-size-4 has-text-weight-bold'>My Feed</h1>
+        <h1 className='has-text-warning is-size-3 has-text-weight-bold'>My Feed</h1>
     );
 };
 
@@ -62,20 +62,28 @@ const FeedList = (props) => {
 
     const postNodes = feed.map(post => {
         return (
-            <div key={post._id} className='post'>
-                <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                <h3 className='songTitle'>{post.title} by {post.artist}</h3>
-                <h3 className='songRank'>Rank: {post.rank}/5</h3>
+            <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
+                <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
+                    <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} by {post.artist}</h3>
+                    <div className='songRankStar is-flex is-flex-direction-row'>
+                        <h3 className='songRank is-size-3 is-flex is-flex-direction-row is-align-items-center'>{post.rank}/5</h3>
+                        <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3' />
+                    </div>
+                </div>
                 {/**if a description was given, add it to display */}
-                {post.desc ? <p className='songDesc'>{post.desc}</p> : <></>}
-                <h4>{formatDate(post.dateCreated)}</h4>
-            </div>
+                {post.desc ? <p className='songDesc is-size-4'>{post.desc}</p> : <></>}
+                <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
+                    <div className='is-flex is-flex-direction-row is-align-items-center'> <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
+                        <h4 className='p-3 has-text-weight-bold'>{post.username}</h4>
+                    </div>
+                    <h4 className='is-size-5'>Created {formatDate(post.dateCreated)}</h4>
+                </div> </div>
         );
     });
 
 
     return (
-        <div className='postList'>
+        <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
             {postNodes}
         </div>
     );

@@ -117,7 +117,8 @@ img.postImg {
     margin: 1rem auto;
 }
 
-.post {
+.post,
+.user {
     min-width: 600px;
 
     border: 2px solid #8CFFDA;
@@ -131,6 +132,11 @@ img.postImg {
     padding: 10px;
     min-height: 60px;
     overflow: hidden; */
+}
+
+/*div holding all post elements*/
+.postList {
+    gap: 2rem;
 }
 
 /* 

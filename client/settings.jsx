@@ -85,9 +85,20 @@ const ChangePassForm = (props) => {
         </form>
     );
 };
+
+const App = () => {
+
+    return (
+        <div>
+            <h3 className='is-size-3 is-warning has-text-weight-bold'>Settings</h3>
+            <ChangePassForm />
+            <button className='button has-background-info'><a class='has-text-white' href="/logout">Log out</a></button>
+        </div>
+    );
+};
 const init = () => {
     const root = createRoot(document.getElementById('settings'));
-    root.render(<ChangePassForm />);
+    root.render(<App />);
 };
 
 

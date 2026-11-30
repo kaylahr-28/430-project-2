@@ -17,7 +17,7 @@ const handleFollow = (e, onFollowClick, id) => {
 
 const UserHeader = (props) => {
     return (
-        <h1 className='has-text-warning is-size-4 has-text-weight-bold'>All Users</h1>
+        <h1 className='has-text-warning is-size-3 has-text-weight-bold'>All Users</h1>
     );
 };
 
@@ -29,7 +29,7 @@ const FollowButton = (props) => {
 
     }, [isFollowed])
     return (
-        <input type='submit' onClick={() => setIsFollowed(!isFollowed)} value={btnVal} />
+        <input type='submit' className='button' onClick={() => setIsFollowed(!isFollowed)} value={btnVal} />
     )
 }
 
@@ -71,30 +71,6 @@ const UserList = (props) => {
         loadUsersFromServer();
     }, [props.reloadUsers]);
 
-
-
-
-    useEffect(() => {
-        console.log('following:', following)
-        console.log('users:', users)
-
-        //     const loadFeedFromServer = async () => {
-        //         const response = await fetch('/getFeed');
-        //         const data = await response.json();
-        //         console.log('my feed:', data.feed);
-        //         setFeed(data.feed);
-        //     };
-
-        //     loadFeedFromServer();
-
-    }, [following, users]);
-
-
-
-
-
-
-
     if (users.length === 0) {
         return (
             <div className='postList'>
@@ -111,11 +87,14 @@ const UserList = (props) => {
             action='/controlFollow'
             method='POST'
             className='postForm'>
-            <div key={user._id} className='user'>
-                <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                <h3 className='username'>Username: {user.username}</h3>
-                <h4>Joined {formatDate(user.dateCreated)}</h4>
-
+            <div key={user._id} className='user is-flex is-flex-direction-row is-justify-content-space-between has-background-info p-3 has-text-warning'>
+                <div className='is-flex is-flex-direction-column'>
+                    <div className='is-flex is-flex-direction-row'>
+                        <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
+                        <h3 className='username is-size-4 p-3 has-text-weight-bold'>{user.username}</h3>
+                    </div>
+                    <h4>Joined {formatDate(user.dateCreated)}</h4>
+                </div>
 
                 <FollowButton />
                 {/* <input type='submit' value={following.length > 0 && following.includes(user._id) ? "Unfollow" : "Follow"} /> */}

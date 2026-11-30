@@ -150,7 +150,10 @@ const PostList = (props, showPopup) => {
                 {/**if a description was given, add it to display */}
                 {post.desc ? <p className='songDesc is-size-4'>{post.desc}</p> : <></>}
                 <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
-                    <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
+                    <div className='is-flex is-flex-direction-row is-align-items-center'>
+                        <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
+                        <h4 className='p-3 has-text-weight-bold'>{post.username}</h4>
+                    </div>
                     <h4 className='is-size-5'>Created {formatDate(post.dateCreated)}</h4>
                 </div>
             </div>
@@ -169,6 +172,7 @@ const App = () => {
 
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
+            <h3 className='is-size-3 has-text-warning has-text-weight-bold'>My Posts</h3>
             <CreatePostBtn
                 onShowPopup={() => setShowPopup(true)} />
 
