@@ -147,10 +147,10 @@ const changePass = async (req, res) => {
         const currentAccount = await Account.findOne({ _id: req.session.account._id });
 
         currentAccount.password = hash;
-        await updatedAccount.save();
-        req.session.account = Account.toAPI(updatedAccount);
-        return logout();
-
+        await currentAccount.save();
+        req.session.account = Account.toAPI(currentAccount);
+        req.session.destroy();
+        return res.json({ redirect: '/' });
     } catch (err) {
         console.log(err);
         if (err.code === 11000) {

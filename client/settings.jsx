@@ -79,7 +79,9 @@ const ChangePassForm = (props) => {
             <input id='pass' type='password' name='pass' placeholder='new password' />
             <label htmlFor='pass'>Confirm New Password: </label>
             <input id='pass2' type='password' name="pass2" placeholder='retype new password' />
+            <p class='is-size-7 is-info'>*Changing your password will automatically sign you out.*</p>
             <input className='formSubmit' type='submit' value='Change Password' />
+
         </form>
     );
 };
