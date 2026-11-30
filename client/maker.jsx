@@ -6,9 +6,11 @@ const { createRoot } = require('react-dom/client');
 
 
 
-const handlePost = (e, onPostAdded) => {
+const handlePost = (e, onPostAdded, closePopup) => {
 
     e.preventDefault();
+    console.log("e.cancelable?", e.cancelable)
+    closePopup();
     helper.hideError();
 
     const title = e.target.querySelector("#songTitle").value;
@@ -32,24 +34,24 @@ const CreatePostBtn = ({ onShowPopup }) => {
     );
 }
 
-const PostForm = ({ props, showPopup, closePopup }) => {
+const PostForm = (props) => {
 
     useEffect(() => {
 
-        if (showPopup) {
+        if (props.showPopup) {
             helper?.showPostForm();
         } else {
             helper?.hidePostForm();
 
         }
-    }, [showPopup]);
+    }, [props.showPopup]);
     return (
         <div id="postOverlay" className='modal'>
             <div class="modal-background"></div>
             <div id='postContentClose' className='modal-content has-background-primary p-4' onClick={(e) => e.stopPropagation()}>
 
                 <form id='postForm'
-                    onSubmit={(e) => handlePost(e, props.triggerReload)}
+                    onSubmit={(e) => handlePost(e, props.triggerReload, props.closePopup)}
                     name='postForm'
                     action='/maker'
                     method='POST'
@@ -58,7 +60,7 @@ const PostForm = ({ props, showPopup, closePopup }) => {
                     <div className='field'>
                         <label className='label' htmlFor='songName'>Song Title: </label>
                         <div className='control'>
-                            <input id='songName' type='text' name='title' placeholder='Song Name' />
+                            <input id='songTitle' type='text' name='title' placeholder='Song Name' />
                         </div>
                     </div>
                     <div className='field'>
@@ -84,7 +86,7 @@ const PostForm = ({ props, showPopup, closePopup }) => {
                     </div>
                     <input className='makePostSubmit' type='submit' value='Create Post' />
                 </form>
-                <button className='closePopup button' type='button' onClick={closePopup} >Cancel</button>
+                <button className='closePopup button' type='button'  >Cancel</button>
                 {/* <button class="modal-close is-large" onClick={closePopup} aria-label="close"></button> */}
             </div>
         </div>
@@ -108,7 +110,7 @@ const PostList = (props, showPopup) => {
     //open and close create post popup
     useEffect(() => {
 
-        if (showPopup) {
+        if (props.showPopup) {
             helper?.showPostForm();
         } else {
             if (document.getElementById('postOverlay')) {
@@ -116,7 +118,7 @@ const PostList = (props, showPopup) => {
 
             }
         }
-    }, [showPopup]);
+    }, [props.showPopup]);
 
     useEffect(() => {
         const loadPostsFromServer = async () => {
