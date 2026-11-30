@@ -17,7 +17,7 @@ const handleFollow = (e, onFollowClick, id) => {
 
 const UserHeader = (props) => {
     return (
-        <h1>All Users</h1>
+        <h1 className='has-text-warning is-size-4 has-text-weight-bold'>All Users</h1>
     );
 };
 
@@ -117,8 +117,8 @@ const UserList = (props) => {
                 <h4>Joined {formatDate(user.dateCreated)}</h4>
 
 
-
-                <input type='submit' value={following.length > 0 && following.includes(user._id) ? "Unfollow" : "Follow"} />
+                <FollowButton />
+                {/* <input type='submit' value={following.length > 0 && following.includes(user._id) ? "Unfollow" : "Follow"} /> */}
 
             </div></form >
         );

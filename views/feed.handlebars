@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class='has-navbar-fixed-top has-background-primary' lang="en">
 
 <head>
   <meta charset="utf-8" />
@@ -11,12 +11,17 @@
 </head>
 
 <body>
-  <nav><a href="/login"><img id="logo" src="/assets/img/musicnote.png" alt="music note logo" /></a>
-    <div class="navlink"><a href="/maker">Create Post</a></div>
-    <div class="navlink navbar-item"><a href="/feed">My Feed</a></div>
-    <div class="navlink"><a href="/users">Users</a></div>
-    <div class="navlink"><a href="/logout">Log out</a></div>
-
+  <nav class="navbar is-fixed-top is-flex is-flex-direction-row has-background-success">
+    <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
+        src="/assets/img/musicnote.png" alt="music note logo" /></a>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a href="/maker">Create Post</a></div>
+    <div class="is-flex is-align-items-center navlink navbar-item has-text-weight-bold"><a href="/feed">My Feed</a>
+    </div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a href="/users">Users</a></div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a href="/logout">Log out</a></div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-white'
+        href="/settings">Settings</a>
+    </div>
   </nav>
 
   <section id="feed">

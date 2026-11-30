@@ -27,6 +27,74 @@
     display: none;
 }
 
+#createBtn {}
+
+/* 
+.postForm {
+    width: 100%;
+    margin: auto;
+}
+
+#postOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+#postContentClose {
+    padding: 3rem;
+    border: 2px solid #a6acd4;
+    border-radius: 5px;
+    display: flex;
+    width: 70%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #3f3f74;
+}
+
+.postForm label {
+    display: inline-block;
+    width: 75px;
+    margin: 0 10px;
+    font-size: 1.2em;
+    float: left;
+    color: white;
+}
+
+.postForm input {
+    margin: 0 5px;
+    max-width: 70%;
+}
+
+.makePostSubmit,
+.closePopup {
+    transition: background-color 0.4s ease;
+    display: inline;
+    width: 90px;
+    background-color: #a6acd4;
+    border-radius: 2px;
+    color: white;
+    text-decoration: none;
+}
+
+.makePostSubmit:link,
+.makePostSubmit:visited,
+.makePostSubmit:hover,
+.makePostSubmit:active {
+    color: white;
+}
+
+.makePostSubmit:hover {
+    transition: background-color 0.4s ease;
+    background-color: #a6acd4;
+} */
+
+.makerPg {
+    margin: 0 auto;
+}
+
 .songTitleRank,
 .songUserDate {}
 
@@ -41,23 +109,24 @@ img.postImg {
 }
 
 .starSvg {
-    width: 20px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
 }
 
 #posts {
-    margin: 0 auto;
+    margin: 1rem auto;
 }
 
 .post {
-    width: max(90%, 600px);
+    min-width: 600px;
+
     border: 2px solid #8CFFDA;
     border-radius: 20px;
     /* 
     margin: 0 auto;
     margin-top: 2px;
     margin-bottom: 2px;
-
+ width: max(90%, 600px);
   
     padding: 10px;
     min-height: 60px;
@@ -116,74 +185,6 @@ nav:nth-child(1) {
 
 .navlink a:hover {
     transition: background-color 0.8s ease;
-    background-color: #a6acd4;
-}
-
-.postForm {
-    width: 100%;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-#createBtn {}
-
-#postOverlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-#postContentClose {
-    padding: 3rem;
-    border: 2px solid #a6acd4;
-    border-radius: 5px;
-    display: flex;
-    width: 70%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #3f3f74;
-}
-
-.postForm label {
-    display: inline-block;
-     width: 75px; 
-    margin: 0 10px;
-    font-size: 1.2em;
-     float: left; 
-    color: white;
-}
-
-.postForm input {
-    margin: 0 5px;
-    max-width: 70%;
-}
-
-.makePostSubmit,
-.closePopup {
-    transition: background-color 0.4s ease;
-    display: inline;
-    width: 90px;
-    background-color: #a6acd4;
-    border-radius: 2px;
-    color: white;
-    text-decoration: none;
-}
-
-.makePostSubmit:link,
-.makePostSubmit:visited,
-.makePostSubmit:hover,
-.makePostSubmit:active {
-    color: white;
-}
-
-.makePostSubmit:hover {
-    transition: background-color 0.4s ease;
     background-color: #a6acd4;
 }
 

@@ -6,8 +6,12 @@ const loginPage = (req, res) => {
     return res.render('login');
 };
 
-const moreUsersPage = async (req, res) => {
+const usersPage = async (req, res) => {
     return res.render('users');
+}
+
+const settingsPage = async (req, res) => {
+    return res.render('settings');
 }
 
 const getUsers = async (req, res) => {
@@ -125,12 +129,46 @@ const signup = async (req, res) => {
     }
 };
 
+const changePass = async (req, res) => {
+    const oldPass = `${req.body.oldPass}`;
+    const pass = `${req.body.pass}`;
+    const pass2 = `${req.body.pass2}`;
+
+    if (!oldPass || !pass || !pass2) {
+        return res.status(400).json({ error: 'All fields are required!' });
+    }
+
+    if (pass !== pass2) {
+        return res.status(400).json({ error: 'Passwords do not match!' });
+    }
+
+    try {
+        const hash = await Account.generateHash(pass);
+        const currentAccount = await Account.findOne({ _id: req.session.account._id });
+
+        currentAccount.password = hash;
+        await updatedAccount.save();
+        req.session.account = Account.toAPI(updatedAccount);
+        return logout();
+
+    } catch (err) {
+        console.log(err);
+        if (err.code === 11000) {
+            return res.status(400).json({ error: 'Username already in use!' });
+        }
+        return res.status(500).json({ error: 'An error occurred!' });
+    }
+
+}
+
 module.exports = {
     loginPage,
     login,
     logout,
     signup,
-    moreUsersPage,
+    settingsPage,
+    changePass,
+    usersPage,
     getUsers,
     getSelf,
     controlFollow

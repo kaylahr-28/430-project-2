@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html class='has-navbar-fixed-top has-background-primary' lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Music Rate</title>
+  <link rel="shortcut icon" href="/assets/img/favicon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+
+  <link rel="stylesheet" type="text/css" href="/assets/style.css" />
+</head>
+
+<body>
+  <nav class="navbar is-fixed-top is-flex is-flex-direction-row has-background-success">
+    <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
+        src="/assets/img/musicnote.png" alt="music note logo" />
+    </a>
+    <div class=" is-flex is-align-items-center navlink navbar-item"><a class='has-text-white' href="/maker">Create
+        Post</a>
+    </div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-white' href="/feed">My Feed</a>
+    </div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-white' href="/users">Users</a>
+    </div>
+    <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-white' href="/logout">Log out</a>
+    </div>
+    <div class="is-flex is-align-items-center navlink navbar-item has-text-weight-bold"><a href="/settings">Settings</a>
+    </div>
+
+  </nav>
+
+  <section id="settings">
+
+  </section>
+
+  <div id="domoMessage" class='hidden'>
+    <img id="speech" src="/assets/img/speech.png" alt="speech box" />
+    <h3><span id="errorMessage"></span></h3>
+    <img id="domo" src="assets/img/domo.png" alt="domo" />
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/assets/settingsBundle.js"></script>
+</body>
+
+</html>

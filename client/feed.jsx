@@ -8,7 +8,7 @@ const socket = io();
 
 const FeedHeader = (props) => {
     return (
-        <h1>My Feed</h1>
+        <h1 className='has-text-warning is-size-4 has-text-weight-bold'>My Feed</h1>
     );
 };
 
@@ -54,7 +54,7 @@ const FeedList = (props) => {
     if (feed.length === 0) {
         return (
             <div className='postList'>
-                <h3 className='emptyPosts'>Your feed is looking quiet ...</h3>
+                <h3 className='emptyPosts has-text-warning'>Your feed is looking quiet ...</h3>
             </div>
         );
     }
@@ -88,17 +88,13 @@ const App = () => {
     const [showPopup, setShowPopup] = useState(false);
 
     return (
-        <div>
-
-            <div>
-                <FeedHeader />
-                <div id='posts'>
-                    <FeedList
-                        triggerReload={() => setReloadFeed(!reloadFeed)}
-                        reloadFeed={reloadFeed} />
-                </div>
+        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
+            <FeedHeader />
+            <div id='posts'>
+                <FeedList
+                    triggerReload={() => setReloadFeed(!reloadFeed)}
+                    reloadFeed={reloadFeed} />
             </div>
-
         </div>
     );
 };

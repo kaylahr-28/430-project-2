@@ -6,6 +6,7 @@ module.exports = {
         login: './client/login.jsx',
         users: './client/users.jsx',
         feed: './client/feed.jsx',
+        settings: './client/settings.jsx',
     },
     module: {
         rules: [

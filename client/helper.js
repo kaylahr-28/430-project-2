@@ -37,12 +37,12 @@ const sendPost = async (url, data, handler) => {
 };
 
 const showPostForm = () => {
-    document.getElementById('postOverlay').classList.remove('hidden');
+    document.getElementById('postOverlay').classList.add('is-active');
 
 }
 
 const hidePostForm = () => {
-    document.getElementById('postOverlay').classList.add('hidden');
+    document.getElementById('postOverlay').classList.remove('is-active');
 };
 
 const hideError = () => {

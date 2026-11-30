@@ -28,7 +28,7 @@ const handlePost = (e, onPostAdded) => {
 
 const CreatePostBtn = ({ onShowPopup }) => {
     return (
-        <button id='is-button createBtn' onClick={onShowPopup}>Create Post!</button>
+        <button id='createBtn' className="button is-success has-text-white px-3" onClick={onShowPopup}>Create Post!</button>
     );
 }
 
@@ -43,32 +43,51 @@ const PostForm = ({ props, showPopup, closePopup }) => {
 
         }
     }, [showPopup]);
-    return (<div id="postOverlay">
-        <div id='postContentClose' onClick={(e) => e.stopPropagation()}>
+    return (
+        <div id="postOverlay" className='modal'>
+            <div class="modal-background"></div>
+            <div id='postContentClose' className='modal-content has-background-primary p-4' onClick={(e) => e.stopPropagation()}>
 
-            <form id='postForm'
-                onSubmit={(e) => handlePost(e, props.triggerReload)}
-                name='postForm'
-                action='/maker'
-                method='POST'
-                className='postForm'>
+                <form id='postForm'
+                    onSubmit={(e) => handlePost(e, props.triggerReload)}
+                    name='postForm'
+                    action='/maker'
+                    method='POST'
+                    className='postForm is-flex is-flex-direction-column'>
+                    <h2 className="is-size-3 has-text-warning  has-text-weight-bold">Create Your Post</h2>
+                    <div className='field'>
+                        <label className='label' htmlFor='songName'>Song Title: </label>
+                        <div className='control'>
+                            <input id='songName' type='text' name='title' placeholder='Song Name' />
+                        </div>
+                    </div>
+                    <div className='field'>
+                        <label className='label' htmlFor='songArtist'>Artist: </label>
+                        <div className='control'>
 
-                <label htmlFor='songName'>Song Title: </label>
-                <input id='songName' type='text' name='title' placeholder='Song Name' />
-                <label htmlFor='songArtist'>Artist: </label>
-                <input id='songArtist' type='text' name='artist' placeholder='Artist Name' />
+                            <input id='songArtist' type='text' name='artist' placeholder='Artist Name' />
+                        </div>
+                    </div>
+                    <div className='field'>
+                        <label className='label' htmlFor='songRank'>Ranking (/5): </label>
+                        <div className='control'>
 
-                <label htmlFor='songRank'>Ranking (/5): </label>
-                <input id='songRank' type='number' min='0' max='5' name='rank' />
-                <label htmlFor='songDesc'>Description: </label>
-                <input id='songDesc' type='text' name='desc' placeholder='Reasoning' />
+                            <input id='songRank' type='number' min='0' max='5' name='rank' />
+                        </div>
+                    </div>
+                    <div className='field'>
+                        <label className='label' htmlFor='songDesc'>Description: </label>
+                        <div className='control'>
 
-                <input className='makePostSubmit' type='submit' value='Create Post' />
-            </form>
-            <button className='closePopup' type='button' onClick={closePopup} >Cancel</button>
-
+                            <input id='songDesc' type='text' name='desc' placeholder='Reasoning' />
+                        </div>
+                    </div>
+                    <input className='makePostSubmit' type='submit' value='Create Post' />
+                </form>
+                <button className='closePopup button' type='button' onClick={closePopup} >Cancel</button>
+                {/* <button class="modal-close is-large" onClick={closePopup} aria-label="close"></button> */}
+            </div>
         </div>
-    </div>
 
     );
 
@@ -111,26 +130,26 @@ const PostList = (props, showPopup) => {
     if (posts.length === 0) {
         return (
             <div className='postList'>
-                <h3 className='emptyPosts'>No Posts Yet...</h3>
+                <h3 className='emptyPosts is-size-3  has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
             </div>
         );
     }
 
     const postNodes = posts.map(post => {
         return (
-            <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info'>
+            <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
                 <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
-                    <h3 className='songTitle'>{post.title} by {post.artist}</h3>
-                    <div className='songRankStar'>
-                        <h3 className='songRank'>Rank: {post.rank}/5</h3>
-                        <img src='/assets/img/star-solid.svg' alt='star' className='starSvg' />
+                    <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} by {post.artist}</h3>
+                    <div className='songRankStar is-flex is-flex-direction-row'>
+                        <h3 className='songRank is-size-3 is-flex is-flex-direction-row is-align-items-center'>{post.rank}/5</h3>
+                        <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3' />
                     </div>
                 </div>
                 {/**if a description was given, add it to display */}
-                {post.desc ? <p className='songDesc'>{post.desc}</p> : <></>}
-                <div class='songUserDate'>
+                {post.desc ? <p className='songDesc is-size-4'>{post.desc}</p> : <></>}
+                <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
                     <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                    <h4>Created {formatDate(post.dateCreated)}</h4>
+                    <h4 className='is-size-5'>Created {formatDate(post.dateCreated)}</h4>
                 </div>
             </div>
         );
@@ -147,7 +166,7 @@ const App = () => {
     const [showPopup, setShowPopup] = useState(false);
 
     return (
-        <div className='is-flex is-flex-direction-column is-justify-content-center'>
+        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
             <CreatePostBtn
                 onShowPopup={() => setShowPopup(true)} />
 

@@ -14,7 +14,7 @@ const router = (app) => {
     app.get('/maker', mid.requiresLogin, controllers.Post.makerPage);
     app.post('/maker', mid.requiresLogin, controllers.Post.makePost);
 
-    app.get('/users', mid.requiresLogin, controllers.Account.moreUsersPage);
+    app.get('/users', mid.requiresLogin, controllers.Account.usersPage);
     app.get('/getUsers', mid.requiresLogin, controllers.Account.getUsers)
     app.get('/getSelf', mid.requiresLogin, controllers.Account.getSelf)
 
@@ -23,6 +23,8 @@ const router = (app) => {
 
     app.post('/controlFollow', mid.requiresLogin, controllers.Account.controlFollow);
 
+    app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
+    app.post('/changePass', mid.requiresLogin, controllers.Account.changePass);
 
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
