@@ -16,7 +16,7 @@ const makePost = async (req, res) => {
         return res.status(400).json({ error: 'Both song title, artist, and ranking are required!' });
     }
 
-    //part e- adding description of the domo
+    //part e- adding description of the post
     const postData = {
         title: req.body.title,
         rank: req.body.rank,

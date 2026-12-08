@@ -7,6 +7,10 @@ const helper = require('./helper.js');
 const React = require('react');
 import { createRoot } from 'react-dom/client';
 
+document.querySelector('.errorClose')?.addEventListener('click', () => {
+    helper.hideError();
+});
+
 const handleLogin = (e) => {
     e.preventDefault();
     helper.hideError();

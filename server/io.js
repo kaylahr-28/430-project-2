@@ -42,10 +42,7 @@ const socketSetup = (app) => {
     //     res.status(200).json({ status: 'Notification sent' });
     // });
 
-    io.on('data_changed', () => {
-        console.log('data has changed');
 
-    });
     /* Socket.IO is entirely built on top of an event system. Our server
           can send messages to clients, which trigger events on their side.
           In the same way, clients can send messages to the server, which
@@ -74,6 +71,10 @@ const socketSetup = (app) => {
                 event channel, we will handle it with handleChatMessage.
             */
         socket.on('chat message', handleChatMessage);
+        socket.on('data_changed', () => {
+            console.log('data has changed');
+
+        });
     });
 
     /* Finally, after our server is set up, we will return it so that we

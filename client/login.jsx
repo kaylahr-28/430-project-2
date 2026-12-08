@@ -7,6 +7,11 @@ const helper = require('./helper.js');
 const React = require('react');
 import { createRoot } from 'react-dom/client';
 
+document.querySelector('.errorClose')?.addEventListener('click', () => {
+    helper.hideError();
+});
+
+
 const handleLogin = (e) => {
     e.preventDefault();
     helper.hideError();
@@ -48,16 +53,22 @@ const handleSignup = (e) => {
 const LoginWindow = (props) => {
     return (
         <form id='loginForm'
+
             name='loginForm'
             onSubmit={handleLogin}
             action='/login'
             method="POST"
-            className='mainForm'>
-            <label htmlFor='username'>Username: </label>
-            <input id='user' type='text' name='username' placeholder='username' />
-            <label htmlFor='pass'>Password: </label>
-            <input id='pass' type='password' name='pass' placeholder='password' />
-            <input className='formSubmit' type='submit' value='Sign in' />
+            className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
+            <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Login</h2>
+            <div className='field'>
+                <label className='label has-text-warning' htmlFor='username'>Username: </label>
+                <input className='control' id='user' type='text' name='username' placeholder='username' />
+            </div>
+            <div className='field'>
+                <label className='label has-text-warning' htmlFor='pass'>Password: </label>
+                <input className='control' id='pass' type='password' name='pass' placeholder='password' />
+            </div>
+            <input className='formSubmit button has-background-success m-3' type='submit' value='Sign in' />
         </form>
     );
 };

@@ -56,7 +56,7 @@ redisClient.connect().then(() => {
         // keys. makes it so ur unique session keys r diff frm other servers
         // using express. can be changed to anything you want, but will invalidate
         // existing session ids (isn’t necessarily huge issue)
-        secret: 'Domo Arigato',
+        secret: 'Listen in',
         store: new RedisStore({
             client: redisClient,
         }),

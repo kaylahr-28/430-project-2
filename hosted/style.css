@@ -1,19 +1,60 @@
 :root {
+    /*cream*/
     --bulma-primary-h: 60deg;
     --bulma-primary-l: 95%;
+    /*green*/
     --bulma-link-h: 161deg;
     --bulma-link-l: 77%;
+    /*med pink*/
     --bulma-info-h: 284deg;
     --bulma-info-l: 72%;
+    /*dark purple*/
     --bulma-success-h: 260deg;
     --bulma-success-s: 100%;
     --bulma-success-l: 64%;
+    /*near black*/
     --bulma-warning-h: 271deg;
     --bulma-warning-s: 66%;
     --bulma-warning-l: 8%;
+    /*light pink*/
     --bulma-danger-h: 319deg;
     --bulma-danger-l: 85%;
+    --bulma-text: #150722;
+    /* dark match for light pink: #D448A7*/
+
 }
+
+#postOverlay .modal-close {
+    position: relative !important;
+    top: 0 !important;
+    width: 50px !important;
+    inset-inline-end: 0 !important;
+}
+
+.makerPg .modal-close::before,
+.makerPg .modal-close::after {
+    display: none !important;
+}
+
+.errorContent .modal-close {
+    position: relative !important;
+    width: 30px;
+    height: 30px;
+    top: -5px;
+    left: 10px;
+
+}
+
+.errorContent h2 {
+    margin: 0 auto;
+}
+
+.errorContent .modal-close::before,
+.errorContent .modal-close::after {
+    box-sizing: content-box;
+    background-color: #000000;
+}
+
 
 #logo {
     height: 40px;
@@ -27,32 +68,56 @@
     display: none;
 }
 
+.errorContent {
+    width: 500px;
+    border-radius: 20px;
+}
+
 #createBtn {}
 
-/* 
-.postForm {
-    width: 100%;
-    margin: auto;
-}
+#postOverlay {}
 
-#postOverlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-}
+
+
 
 #postContentClose {
-    padding: 3rem;
-    border: 2px solid #a6acd4;
-    border-radius: 5px;
-    display: flex;
-    width: 70%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #3f3f74;
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255, 178, 230, 1) 11%, rgba(212, 72, 167, 1) 100%);
+
 }
+
+.postForm {
+    width: min(500px, 70%);
+    gap: 5px;
+
+
+    .field {
+        width: 100%;
+        margin: 0 auto;
+
+        .control {
+
+            input,
+            textarea {
+                width: 100%;
+            }
+        }
+    }
+
+}
+
+.closeBtn {
+    /* color: #8447FF !important;
+    background-color: none; */
+}
+
+.closeBtn:hover {
+    --bulma-button-text-hover-color: #8cffda !important;
+    --bulma-button-text-hover-background-color: none !important;
+}
+
+/* 
+
 
 .postForm label {
     display: inline-block;
@@ -91,8 +156,41 @@
     background-color: #a6acd4;
 } */
 
+.navbar,
+.makePostSubmit {
+    /*  box-shadow: 0px 45px 15px rgba(132, 71, 255. .5);
+    box-shadow: 0px 5px 10px rgba(132, 71, 255, .5);*/
+
+    background: linear-gradient(160deg, rgba(132, 71, 255, 1) 45%, rgba(52, 27, 125, 1) 100%);
+}
+
+#content {
+    height: 100%;
+    margin: auto;
+}
+
+.mainForm {
+    margin: 0 auto;
+    width: 500px;
+    border: 2px solid #D972FF;
+    box-shadow: 4px 5px 10px rgba(217, 114, 255, .5);
+    border-radius: 20px;
+
+    div {
+        width: 80%;
+
+        .control {
+            width: 100%;
+        }
+    }
+}
+
 .makerPg {
     margin: 0 auto;
+}
+
+#songRank {
+    width: 25px
 }
 
 .songTitleRank,

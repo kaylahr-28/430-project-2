@@ -11,12 +11,18 @@
 
 <body>
   <nav class="navbar is-fixed-top is-flex is-flex-direction-row has-background-success">
-    <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
-        src="/assets/img/musicnote.png" alt="music note logo" /></a>
-    <div class="is-flex is-align-items-center navlink navbar-item"><a class="'has-text-white" href="/maker">Create
-        Post</a></div>
-    <div class="is-flex is-align-items-center navlink navbar-item"><a class="'has-text-white" href="/feed">My Feed</a>
+    <a class='is-flex is-align-items-center navbar-brand px-2' href="/login">
+      <img id="logo" src="/assets/img/musicnote.png" alt="music note logo" />
+    </a>
+
+    <div class="is-flex is-align-items-center navlink navbar-item">
+      <a class="has-text-white" href="/maker">Create Post</a>
     </div>
+
+    <div class="is-flex is-align-items-center navlink navbar-item">
+      <a class="has-text-white" href="/feed">My Feed</a>
+    </div>
+
     <div class="is-flex is-align-items-center navlink navbar-item has-text-weight-bold"><a href="/users">Users</a></div>
     <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-white'
         href="/settings">Settings</a>
@@ -27,10 +33,17 @@
 
   </section>
 
-  <div id="domoMessage" class='hidden'>
-    <img id="speech" src="/assets/img/speech.png" alt="speech box" />
-    <h3><span id="errorMessage"></span></h3>
-    <img id="domo" src="assets/img/domo.png" alt="domo" />
+  <div class='modal errorContainer '>
+    <div class="modal-background"></div>
+    <div
+      class="modal-content has-background-primary errorContent p-5 pt-2 is-flex is-flex-direction-column is-justify-content-center">
+      <div class="is-flex is-flex-direction-row is-justify-content-end is-align-items-start">
+        <button class="modal-close is-large errorClose" aria-label="close"></button>
+      </div>
+      <h2 class='has-text-info is-size-3 has-text-weight-bold'>Error</h2>
+      <h3 class="is-size-4 is-flex is-justify-content-center m-3"><span class='has-text-weight-bold is-text-warning'
+          id="errorMessage"></span></h3>
+    </div>
   </div>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/assets/usersBundle.js"></script>

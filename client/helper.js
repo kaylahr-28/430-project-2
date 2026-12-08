@@ -4,7 +4,8 @@
 */
 const handleError = (message) => {
     document.getElementById('errorMessage').textContent = message;
-    document.getElementById('domoMessage').classList.remove('hidden');
+    //  document.querySelector('.errorContainer').classList.remove('hidden');
+    document.querySelector('.errorContainer').classList.add('is-active');
 };
 
 /* Sends post requests to the server using fetch. Will look for various
@@ -21,7 +22,7 @@ const sendPost = async (url, data, handler) => {
     });
 
     const result = await response.json();
-    document.getElementById('domoMessage').classList.add('hidden');
+    document.querySelector('.errorContainer').classList.remove('is-active');
     // document.getElementById('postOverlay').classList.add('hidden');
     if (result.redirect) {
         window.location = result.redirect;
@@ -36,23 +37,25 @@ const sendPost = async (url, data, handler) => {
     }
 };
 
-const showPostForm = () => {
-    document.getElementById('postOverlay').classList.add('is-active');
+const showModal = (selector) => {
+    document.querySelector(selector).classList.add('is-active');
 
 }
 
-const hidePostForm = () => {
-    document.getElementById('postOverlay').classList.remove('is-active');
+const hideModal = (selector) => {
+    document.querySelector(selector).classList.remove('is-active');
 };
 
 const hideError = () => {
-    document.getElementById('domoMessage').classList.add('hidden');
+    // document.querySelector('.errorContainer').classList.add('hidden');
+    document.querySelector('.errorContainer').classList.remove('is-active');
+
 };
 
 module.exports = {
     handleError,
     sendPost,
     hideError,
-    showPostForm,
-    hidePostForm
+    showModal,
+    hideModal
 }

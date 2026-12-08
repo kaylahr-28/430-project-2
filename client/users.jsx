@@ -4,7 +4,11 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 const io = require('socket.io-client');
-const socket = io();
+const socket = io({ autoconnect: false });
+
+document.querySelector('.errorClose')?.addEventListener('click', () => {
+    helper.hideError();
+});
 
 const handleFollow = (e, onFollowClick, id) => {
     let userId = id;
@@ -22,6 +26,7 @@ const UserHeader = (props) => {
 };
 
 const FollowButton = (props) => {
+    //always starts as 'follow' bc its not reading from database at first run..
     const [isFollowed, setIsFollowed] = useState(false);
     const [btnVal, setBtnVal] = useState('Follow')
     useEffect(() => {
@@ -45,14 +50,14 @@ const UserList = (props) => {
     }
 
     useEffect(() => {
-        socket.connect();
+        //socket.connect();
 
         //change trigger reload whenever event is sent
         socket.on('data_changed', props.triggerReload);
 
         return () => {
             socket.off('data_changed', props.triggerReload);
-            socket.disconnect();
+            //  socket.disconnect();
         };
     }, []);
 

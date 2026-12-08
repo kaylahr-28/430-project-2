@@ -4,7 +4,12 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 
 const io = require('socket.io-client');
-const socket = io();
+const socket = io({ autoconnect: false });
+
+document.querySelector('.errorClose')?.addEventListener('click', () => {
+    helper.hideError();
+});
+
 
 const FeedHeader = (props) => {
     return (
@@ -26,14 +31,14 @@ const FeedList = (props) => {
     //watch account for changes and update feed whenever there's a change
 
     useEffect(() => {
-        socket.connect();
+        // socket.connect();
 
         //change trigger reload whenever event is sent
         socket.on('data_changed', props.triggerReload);
         console.log('detected change frm feed pg')
         return () => {
             socket.off('data_changed', props.triggerReload);
-            socket.disconnect();
+            // socket.disconnect();
         };
     }, []);
 
@@ -53,7 +58,7 @@ const FeedList = (props) => {
 
     if (feed.length === 0) {
         return (
-            <div className='postList'>
+            <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
                 <h3 className='emptyPosts has-text-warning'>Your feed is looking quiet ...</h3>
             </div>
         );
@@ -93,7 +98,6 @@ const FeedList = (props) => {
 
 const App = () => {
     const [reloadFeed, setReloadFeed] = useState(false);
-    const [showPopup, setShowPopup] = useState(false);
 
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
