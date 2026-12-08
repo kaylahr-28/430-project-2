@@ -183,7 +183,8 @@ const PostList = (props) => {
             <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
 
                 <CreatePostBtn
-                    onShowPopup={props.onShowPopup} /> {postNodes}
+                    onShowPopup={props.onShowPopup} />
+                {postNodes}
             </div>
     );
 };

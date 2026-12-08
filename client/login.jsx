@@ -5,6 +5,7 @@
 // grab the functions we need out of them
 const helper = require('./helper.js');
 const React = require('react');
+const { useState, useEffect } = React;
 import { createRoot } from 'react-dom/client';
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
@@ -60,12 +61,13 @@ const LoginWindow = (props) => {
             method="POST"
             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
             <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Login</h2>
+            <p>Don't have an account? <button id='signupButton' onClick={props.setLoginFalse} className='navlink has-text-success'>Sign Up</button></p>
             <div className='field'>
-                <label className='label has-text-warning' htmlFor='username'>Username: </label>
+                <label className='label' htmlFor='username'>Username: </label>
                 <input className='control' id='user' type='text' name='username' placeholder='username' />
             </div>
             <div className='field'>
-                <label className='label has-text-warning' htmlFor='pass'>Password: </label>
+                <label className='label' htmlFor='pass'>Password: </label>
                 <input className='control' id='pass' type='password' name='pass' placeholder='password' />
             </div>
             <input className='formSubmit button has-background-success m-3' type='submit' value='Sign in' />
@@ -80,38 +82,47 @@ const SignupWindow = (props) => {
             onSubmit={handleSignup}
             action='/signup'
             method="POST"
-            className='mainForm'>
+            className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
+            <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Sign Up</h2>
+            <p>Already have an account? <button id='loginButton' onClick={props.setLoginTrue} className='navlink has-text-success'>Log In</button></p>
 
-            <label htmlFor='username'>Username: </label>
-            <input id='user' type='text' name='username' placeholder='username' />
-            <label htmlFor='pass'>Password: </label>
-            <input id='pass' type='password' name='pass' placeholder='password' />
-            <label htmlFor='pass'>Password: </label>
-            <input id='pass2' type='password' name="pass2" placeholder='retype password' />
-            <input className='formSubmit' type='submit' value='Sign up' />
+            <div className='field'>
+                <label className='label' htmlFor='username'>Username </label>
+                <input className='control' id='user' type='text' name='username' placeholder='username' />
+            </div>
+            <div className='field'>
+                <label className='label' htmlFor='pass'>Password </label>
+                <input className='control' id='pass' type='password' name='pass' placeholder='password' />
+            </div>
+            <div className='field'>
+                <label className='label' htmlFor='pass'>Confirm Password </label>
+                <input className='control' id='pass2' type='password' name="pass2" placeholder='retype password' />
+            </div>
+            <input className='formSubmit button has-background-success m-3' type='submit' value='Sign up' />
         </form>
     );
 };
 
+const Windows = (props) => {
+    const [isLogin, setIsLogin] = useState(true);
+
+    return (<>
+        {isLogin ? <LoginWindow
+            isLogin={isLogin}
+            setLoginFalse={() => setIsLogin(false)} />
+            : <SignupWindow
+                isLogin={isLogin}
+                setLoginTrue={() => setIsLogin(true)} />}
+
+    </>);
+};
+
 const init = () => {
-    const loginButton = document.querySelector('#loginButton');
-    const signupButton = document.querySelector('#signupButton');
 
     const root = createRoot(document.getElementById('content'));
 
-    loginButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        root.render(<LoginWindow />);
-        return false;
-    });
 
-    signupButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        root.render(<SignupWindow />);
-        return false;
-    });
-
-    root.render(<LoginWindow />);
+    root.render(<Windows />);
 };
 
 window.onload = init;

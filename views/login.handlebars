@@ -14,8 +14,10 @@
   <nav class="navbar is-fixed-top is-flex is-flex-direction-row">
     <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
         src="/assets/img/musicnote.png" alt="music note logo" /></a>
-    <div class="is-flex is-align-items-center navlink navbar-item"><a id="loginButton" href="/login">Login</a></div>
+    {{!-- <div class="is-flex is-align-items-center navlink navbar-item"><a id="loginButton" href="/login">Login</a>
+    </div>
     <div class="is-flex is-align-items-center navlink navbar-item"><a id="signupButton" href="/signup">Sign up</a></div>
+    --}}
   </nav>
 
   <section id="content" class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center">
@@ -30,8 +32,8 @@
         <button class="modal-close is-large errorClose" aria-label="close"></button>
       </div>
       <h2 class='has-text-info is-size-3 has-text-weight-bold'>Error</h2>
-      <h3 class="is-size-4 is-flex is-justify-content-center m-3"><span class='has-text-weight-bold is-text-warning'
-          id="errorMessage"></span></h3>
+      <h3 class="is-size-4 is-flex is-justify-content-center m-3 mb-5"><span
+          class='has-text-weight-bold is-text-warning' id="errorMessage"></span></h3>
     </div>
   </div>
   <script src="/assets/loginBundle.js"></script>
