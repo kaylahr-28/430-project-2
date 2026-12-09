@@ -9,13 +9,13 @@ const { useState} = React;
 import { createRoot } from 'react-dom/client';
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
-    helper.hideError();
+    helper.hideModal('.errorContainer');
 });
 
 
 const handleLogin = (e) => {
     e.preventDefault();
-    helper.hideError();
+     helper.hideModal('.errorContainer');
 
     const username = e.target.querySelector('#user').value;
     const pass = e.target.querySelector("#pass").value;
@@ -31,7 +31,7 @@ const handleLogin = (e) => {
 
 const handleSignup = (e) => {
     e.preventDefault();
-    helper.hideError();
+     helper.hideModal('.errorContainer');
 
     const username = e.target.querySelector("#user").value;
     const pass = e.target.querySelector("#pass").value;

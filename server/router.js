@@ -20,6 +20,8 @@ const router = (app) => {
 
     app.get('/feed', mid.requiresLogin, controllers.Post.feedPage);
     app.get('/getFeed', mid.requiresLogin, controllers.Post.getFeed);
+        app.get('/checkFeed/:userId', mid.requiresLogin, controllers.Account.checkFollow);
+
 
     app.post('/controlFollow', mid.requiresLogin, controllers.Account.controlFollow);
     app.get('/checkFollow/:userId', mid.requiresLogin, controllers.Account.checkFollow);

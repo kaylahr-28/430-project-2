@@ -50,6 +50,7 @@ PostSchema.statics.toAPI = (doc) => ({
     title: doc.title,
     artist: doc.artist,
     rank: doc.rank,
+    owner:doc.owner,
     desc: doc.desc,
     date: doc.createdDate,
     username: doc.username,

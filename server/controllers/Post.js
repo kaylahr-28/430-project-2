@@ -29,8 +29,10 @@ const makePost = async (req, res) => {
 
     try {
         const newPost = new Post(postData);
+         const io = req.app.get('io');
         await newPost.save();
-        return res.status(201).json({ title: newPost.title, artist: newPost.artist, rank: newPost.rank, desc: newPost.desc ? newPost.desc : '', date: newPost.date });
+        io.emit('data_changed', newPost);
+        return res.status(201).json({ title: newPost.title, artist: newPost.artist, rank: newPost.rank, desc: newPost.desc ? newPost.desc : '', date: newPost.date, username:newPost.username });
         //  return res.json({ redirect: '/maker' });
     } catch (err) {
         console.log(err);
@@ -70,6 +72,30 @@ const getFeed = async (req, res) => {
     }
 };
 
+const checkFeed = async(req,res)=>{
+    try{
+        console.log(req.params);
+           const following = req.session.account.following.map(id => mongoose.Types.ObjectId.createFromHexString(id));
+        const query = { owner: { $in: following } };
+
+  const user = mongoose.Types.ObjectId.createFromHexString(req.params.userId);
+        const myAccount = await Account.findOne({ _id: req.session.account._id });
+        if (myAccount.following.includes(user)) {
+             //following
+            return res.status(200).json({ isFollowed:true });
+        } else {
+         //not following
+       return res.status(200).json({ isFollowed:false });
+        };
+    }catch(err){
+     console.log(err);
+
+        return res.status(500).json({ error: 'Error occurred while getting followed info' });
+   
+    }
+
+}
+
 module.exports = {
-    makerPage, makePost, getPosts, getFeed, feedPage
+    makerPage, makePost, getPosts, getFeed, feedPage, checkFeed
 };

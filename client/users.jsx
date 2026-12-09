@@ -7,14 +7,14 @@ const io = require('socket.io-client');
 const socket = io({ autoconnect: false });
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
-    helper.hideError();
+     helper.hideModal('.errorContainer');
 });
 
 const handleFollow = (e, onFollowClick, id) => {
     let userId = id;
     e.preventDefault();
-    helper.hideError();
-    console.log('id', userId);
+     helper.hideModal('.errorContainer');
+    console.log('following this id', userId);
     helper.sendPost(e.target.action, { userId }, onFollowClick);
     return false;
 }
@@ -33,15 +33,15 @@ const FollowButton = (props) => {
         if (isFollowed) setBtnVal("Unfollow"); else setBtnVal("Follow");
 
     }, [isFollowed])
- // Fetch the saved state from MongoDB whenever the page/component loads
+ // Fetch saved state from MongoDB whenever page loads
   useEffect(() => {
      if (!props.targetId) return;
     const followStatus = async () => {
-            const response = await fetch(`/checkFollow/${props.targetId}`,{credentials: 'include'});
+            const response = await fetch(`/checkFollow/${props.targetId}`);
             const data = await response.json();
         
         setIsFollowed(data.isFollowed);
-        console.log('followSTatus is called');
+        //console.log('followSTatus is called');
       };
          followStatus();
     },[props.targetId])
@@ -76,12 +76,12 @@ const UserList = (props) => {
 
     useEffect(() => {
         const loadUsersFromServer = async () => {
-            const myRes = await fetch('/getSelf',{credentials: 'include'});
+            const myRes = await fetch('/getSelf');
             const myData = await myRes.json();
             setFollowing(myData);
 
             console.log('acc data from user pg', myData);
-            const response = await fetch('/getUsers',{credentials: 'include'});
+            const response = await fetch('/getUsers');
             const data = await response.json();
             setUsers(data.users);
 
@@ -120,7 +120,7 @@ const UserList = (props) => {
           users.length === 0 ?
         
             <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
-                <h3 className='emptyPosts'>No Other Users Yet...</h3>
+                <h3 className='emptyPosts has-text-centered'>No Other Users Yet...</h3>
                 <Ad/>
             </div>
     :

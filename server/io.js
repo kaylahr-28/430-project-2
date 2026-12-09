@@ -33,16 +33,6 @@ const socketSetup = (app) => {
     io = new Server(server);
     app.set('io', io);
 
-    // app.post('/controlFollow', (req, res) => {
-    //     const updatedItem = req.body;
-    //     console.log('called frm socket');
-    //     // Broadcast the change to all connected React clients
-    //     io.emit('data_changed', updatedItem);
-
-    //     res.status(200).json({ status: 'Notification sent' });
-    // });
-
-
     /* Socket.IO is entirely built on top of an event system. Our server
           can send messages to clients, which trigger events on their side.
           In the same way, clients can send messages to the server, which
@@ -71,8 +61,9 @@ const socketSetup = (app) => {
                 event channel, we will handle it with handleChatMessage.
             */
         socket.on('chat message', handleChatMessage);
-        socket.on('data_changed', () => {
-            console.log('data has changed');
+        socket.on('data_changed', (info) => {
+            socket.emit('data_changed', info);
+            console.log('data has changed',info);
 
         });
     });

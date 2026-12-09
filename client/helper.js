@@ -46,16 +46,9 @@ const hideModal = (selector) => {
     document.querySelector(selector).classList.remove('is-active');
 };
 
-const hideError = () => {
-    // document.querySelector('.errorContainer').classList.add('hidden');
-    document.querySelector('.errorContainer').classList.remove('is-active');
-
-};
-
 module.exports = {
     handleError,
     sendPost,
-    hideError,
     showModal,
     hideModal
 }

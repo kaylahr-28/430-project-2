@@ -6,7 +6,7 @@ const { Ad } = require('./Ad.jsx');
 
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
-    helper.hideError();
+     helper.hideModal('.errorContainer');
 });
 
 const handlePost = (e, onPostAdded, closePopup) => {
@@ -14,7 +14,7 @@ const handlePost = (e, onPostAdded, closePopup) => {
     e.preventDefault();
     console.log("e.cancelable?", e.cancelable)
     closePopup();
-    helper.hideError();
+    helper.hideModal('.errorContainer');
 
     const title = e.target.querySelector("#songTitle").value;
     const artist = e.target.querySelector("#songArtist").value;
@@ -135,7 +135,7 @@ const PostList = (props) => {
 
     const postNodes = posts.length === 0 ?
 
-        <h3 className='emptyPosts is-size-3 has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
+        <h3 className='emptyPosts has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
 
 
         : posts.map(post => {
