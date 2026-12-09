@@ -1,5 +1,6 @@
 const models = require('../models');
 const Post = models.Post;
+const Account = models.Account;
 const mongoose = require('mongoose');
 
 
@@ -62,9 +63,9 @@ const getFeed = async (req, res) => {
         const following = req.session.account.following.map(id => mongoose.Types.ObjectId.createFromHexString(id));
         const query = { owner: { $in: following } };
 
-        console.log('the query:', following);
+       // console.log('the query:', following);
         const docs = await Post.find(query).lean().exec();
-        console.log('feed', docs);
+      //  console.log('feed', docs);
         return res.json({ feed: docs });
     } catch (err) {
         console.log(err);
@@ -75,8 +76,6 @@ const getFeed = async (req, res) => {
 const checkFeed = async(req,res)=>{
     try{
         console.log(req.params);
-           const following = req.session.account.following.map(id => mongoose.Types.ObjectId.createFromHexString(id));
-        const query = { owner: { $in: following } };
 
   const user = mongoose.Types.ObjectId.createFromHexString(req.params.userId);
         const myAccount = await Account.findOne({ _id: req.session.account._id });
