@@ -22,6 +22,7 @@ const router = (app) => {
     app.get('/getFeed', mid.requiresLogin, controllers.Post.getFeed);
 
     app.post('/controlFollow', mid.requiresLogin, controllers.Account.controlFollow);
+    app.get('/checkFollow/:userId', mid.requiresLogin, controllers.Account.checkFollow);
 
     app.get('/settings', mid.requiresLogin, controllers.Account.settingsPage);
     app.post('/changePass', mid.requiresLogin, controllers.Account.changePass);

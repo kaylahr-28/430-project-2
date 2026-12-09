@@ -33,8 +33,21 @@ const FollowButton = (props) => {
         if (isFollowed) setBtnVal("Unfollow"); else setBtnVal("Follow");
 
     }, [isFollowed])
+ // Fetch the saved state from MongoDB whenever the page/component loads
+  useEffect(() => {
+     if (!props.targetId) return;
+    const followStatus = async () => {
+            const response = await fetch(`/checkFollow/${props.targetId}`,{credentials: 'include'});
+            const data = await response.json();
+        
+        setIsFollowed(data.isFollowed);
+        console.log('followSTatus is called');
+      };
+         followStatus();
+    },[props.targetId])
+
     return (
-        <input type='submit' className='button' onClick={() => setIsFollowed(!isFollowed)} value={btnVal} />
+        <input type='submit' className={isFollowed ? 'button has-background-success followBtn':'button has-background-link has-text-warning followBtn'} onClick={() => setIsFollowed(!isFollowed)} value={btnVal} />
     )
 }
 
@@ -63,12 +76,12 @@ const UserList = (props) => {
 
     useEffect(() => {
         const loadUsersFromServer = async () => {
-            const myRes = await fetch('/getSelf');
+            const myRes = await fetch('/getSelf',{credentials: 'include'});
             const myData = await myRes.json();
             setFollowing(myData);
 
             console.log('acc data from user pg', myData);
-            const response = await fetch('/getUsers');
+            const response = await fetch('/getUsers',{credentials: 'include'});
             const data = await response.json();
             setUsers(data.users);
 
@@ -76,13 +89,7 @@ const UserList = (props) => {
         loadUsersFromServer();
     }, [props.reloadUsers]);
 
-    if (users.length === 0) {
-        return (
-            <div className='postList'>
-                <h3 className='emptyPosts'>No Other Users Yet...</h3>
-            </div>
-        );
-    }
+
     const userNodes = users.map(user => {
         console.log('the userid', user._id);
         return (<form onSubmit={(e) => {
@@ -100,16 +107,25 @@ const UserList = (props) => {
                     </div>
                     <h4>Joined {formatDate(user.dateCreated)}</h4>
                 </div>
+                {/* pass target id to follow btn*/}
 
-                <FollowButton />
-                {/* <input type='submit' value={following.length > 0 && following.includes(user._id) ? "Unfollow" : "Follow"} /> */}
+                <FollowButton
+                targetId={user._id} />
 
             </div></form >
         );
     });
 
     return (
-        <div className='postList'>
+          users.length === 0 ?
+        
+            <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+                <h3 className='emptyPosts'>No Other Users Yet...</h3>
+                <Ad/>
+            </div>
+    :
+        <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+            <Ad/>
             {userNodes}
         </div>
     );
@@ -125,7 +141,6 @@ const App = () => {
                     triggerReload={() => setReloadUsers(!reloadUsers)}
                     reloadUsers={reloadUsers} />
             </div>
-            <Ad />
         </div>
     );
 };

@@ -87,10 +87,10 @@ const ChangePassForm = (props) => {
             <label class='label has-text-warning'htmlFor='pass'>Confirm New Password: </label>
             <input class='control'id='pass2' type='password' name="pass2" placeholder='retype new password' />
             </div>
-            <div>
-            <p class='is-size-7 is-info'>*Changing your password will automatically sign you out.*</p>
-            <input className='formSubmit button has-background-info my-3' type='submit' value='Change Password' />
-            </div>
+            <div id='settingsPassContainer'className='is-flex is-flex-direction-column is-justify-content-center'>
+            <p class='is-size-7 has-text-success has-text-centered'>*Changing your password will automatically sign you out!*</p>
+            <input className='button has-background-success my-3 formSubmit' type='submit' value='Change Password' />
+           </div>
         </form>
     );
 };

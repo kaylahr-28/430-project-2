@@ -73,6 +73,27 @@ const controlFollow = async (req, res) => {
     }
 }
 
+const checkFollow = async(req,res)=>{
+    try{
+        console.log(req.params);
+  const user = mongoose.Types.ObjectId.createFromHexString(req.params.userId);
+        const myAccount = await Account.findOne({ _id: req.session.account._id });
+        if (myAccount.following.includes(user)) {
+             //following
+            return res.status(200).json({ isFollowed:true });
+        } else {
+         //not following
+       return res.status(200).json({ isFollowed:false });
+        };
+    }catch(err){
+     console.log(err);
+
+        return res.status(500).json({ error: 'Error occurred while getting followed info' });
+   
+    }
+
+}
+
 const logout = (req, res) => {
     //removes user's session, called on logout so
     //server knows theyre no longer logged in
@@ -171,5 +192,6 @@ module.exports = {
     usersPage,
     getUsers,
     getSelf,
-    controlFollow
+    controlFollow,
+    checkFollow
 }

@@ -56,13 +56,6 @@ const FeedList = (props) => {
 
     }, [props.reloadFeed]);
 
-    if (feed.length === 0) {
-        return (
-            <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
-                <h3 className='emptyPosts has-text-warning'>Your feed is looking quiet ...</h3>
-            </div>
-        );
-    }
 
 
     const postNodes = feed.map(post => {
@@ -87,9 +80,17 @@ const FeedList = (props) => {
     });
 
 
-    return (
-        <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
-            {postNodes}
+    return ( 
+          feed.length === 0?
+           <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+                <h3 className='emptyPosts has-text-warning'>Your feed is looking quiet ...</h3>
+                <Ad/>
+            </div>
+    
+        :
+         <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+           <Ad/>
+            {postNodes} 
         </div>
     );
 };
@@ -107,7 +108,6 @@ const App = () => {
                     triggerReload={() => setReloadFeed(!reloadFeed)}
                     reloadFeed={reloadFeed} />
             </div>
-            <Ad />
         </div>
     );
 };

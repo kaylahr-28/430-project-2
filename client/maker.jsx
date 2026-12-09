@@ -144,7 +144,7 @@ const PostList = (props) => {
                     <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
                         <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} - {post.artist}</h3>
                         <div className='is-flex is-flex-direction-row songRankStar'>
-                            <h3 className='songRank is-size-3'>{post.rank}/5</h3>
+                            <h3 className='songRank is-size-3 pl-3'>{post.rank}/5</h3>
                             <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3 m-1' />
                         </div>
                     </div>

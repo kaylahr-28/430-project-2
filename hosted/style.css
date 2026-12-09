@@ -144,12 +144,9 @@ h4 {
     }
 
 }
-
-.closeBtn {
-    /* color: #8447FF !important;
-    background-color: none; */
+.followBtn{
+    width: 100px;
 }
-
 .closeBtn:hover {
     --bulma-button-text-hover-color: #8cffda !important;
     --bulma-button-text-hover-background-color: none !important;
@@ -157,12 +154,24 @@ h4 {
 
 .adContainer {
     width: 70%;
+    min-width: min(100%, 450px);
     height: 200px;
     border: 2px solid black;
+    align-self:center;
 }
 
 .settingsPg {
     gap:20px;
+}
+
+#settingsPassContainer{
+    width: 100%;
+
+    .formSubmit{
+        max-width: 250px;
+        margin: 0 auto
+        /* justify-self: center !important; */
+    }
 }
 
 /* 
@@ -411,24 +420,6 @@ nav:nth-child(1) {
 }
 
 
-
-#domoMessage {
-    top: 250px;
-    width: 250px;
-    height: 650px;
-    position: absolute;
-    z-index: 200;
-    right: 0px;
-    overflow: hidden;
-}
-
-#domoMessage h3 {
-    width: 200px;
-    position: absolute;
-    top: 0px;
-    left: 20px;
-}
-
 #speech {
     height: 120px;
     width: 250px;
@@ -442,16 +433,6 @@ nav:nth-child(1) {
     font-style: italic;
 }
 
-#domo {
-    z-index: 225;
-    margin-top: -20px;
-    margin-left: 135px;
-    height: 450px;
-    width: 300px;
-    -ms-transform: rotate(330deg);
-    -webkit-transform: rotate(330deg);
-    transform: rotate(330deg);
-}
 
 #posts {
     width: 40%;
