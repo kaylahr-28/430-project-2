@@ -2,7 +2,7 @@ const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
-
+const { Ad } = require('./Ad.jsx');
 const io = require('socket.io-client');
 const socket = io({ autoconnect: false });
 
@@ -118,13 +118,14 @@ const UserList = (props) => {
 const App = () => {
     const [reloadUsers, setReloadUsers] = useState(false);
     return (
-        <div>
+        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3'>
             <UserHeader />
             <div id='posts'>
                 <UserList
                     triggerReload={() => setReloadUsers(!reloadUsers)}
                     reloadUsers={reloadUsers} />
             </div>
+            <Ad />
         </div>
     );
 };

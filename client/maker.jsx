@@ -2,6 +2,7 @@ const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
+const { Ad } = require('./Ad.jsx');
 
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
@@ -32,7 +33,7 @@ const handlePost = (e, onPostAdded, closePopup) => {
 
 const CreatePostBtn = ({ onShowPopup }) => {
     return (
-        <button id='createBtn' className="button is-success has-text-white px-3" onClick={onShowPopup}>Create Post!</button>
+        <button id='createBtn' className="button is-success has-text-white px-3 mx-3" onClick={onShowPopup}>Create Post!</button>
     );
 }
 
@@ -91,8 +92,6 @@ const PostForm = (props) => {
                         <button className='modal-close closePopup button is-text closeBtn ml-6' onClick={props.closePopup} type='button'  >Cancel</button>
                     </div>
                 </form>
-
-                {/* <button class=" is-large" onClick={closePopup} aria-label="close"></button> */}
             </div>
         </div>
 
@@ -134,28 +133,19 @@ const PostList = (props) => {
         loadPostsFromServer();
     }, [props.reloadPosts]);
 
-    // if (posts.length === 0) {
-    //     return (
-
-    //         <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
-    //             <h3 className='emptyPosts is-size-3  has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
-    //         </div>
-    //     );
-    // }
-
     const postNodes = posts.length === 0 ?
 
-        <h3 className='emptyPosts is-size-3  has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
+        <h3 className='emptyPosts is-size-3 has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
 
 
         : posts.map(post => {
             return (
                 <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
                     <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
-                        <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} by {post.artist}</h3>
-                        <div className='songRankStar is-flex is-flex-direction-row'>
-                            <h3 className='songRank is-size-3 is-flex is-flex-direction-row is-align-items-center'>{post.rank}/5</h3>
-                            <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3' />
+                        <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} - {post.artist}</h3>
+                        <div className='is-flex is-flex-direction-row songRankStar'>
+                            <h3 className='songRank is-size-3'>{post.rank}/5</h3>
+                            <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3 m-1' />
                         </div>
                     </div>
                     {/**if a description was given, add it to display */}
@@ -163,9 +153,9 @@ const PostList = (props) => {
                     <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
                         <div className='is-flex is-flex-direction-row is-align-items-center'>
                             <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                            <h4 className='p-3 has-text-weight-bold'>{post.username}</h4>
+                            <h4 className='p-3 has-text-weight-bold is-size-5'>{post.username}</h4>
                         </div>
-                        <h4 className='is-size-5'>Created {formatDate(post.dateCreated)}</h4>
+                        <h4 className='is-size-6'>{formatDate(post.dateCreated)}</h4>
                     </div>
                 </div>
 
@@ -175,15 +165,17 @@ const PostList = (props) => {
 
     return (
         posts.length === 0 ?
-            <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
                 {postNodes}
                 <CreatePostBtn
                     onShowPopup={props.onShowPopup} />
+                <Ad />
             </div> :
-            <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
+            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
 
                 <CreatePostBtn
                     onShowPopup={props.onShowPopup} />
+                <Ad />
                 {postNodes}
             </div>
     );
@@ -195,8 +187,6 @@ const App = () => {
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
             <h3 className='is-size-3 has-text-warning has-text-weight-bold'>My Posts</h3>
-            {/* <CreatePostBtn
-                onShowPopup={() => setShowPopup(true)} /> */}
 
             {showPopup ? <div id="makePost">
                 <PostForm

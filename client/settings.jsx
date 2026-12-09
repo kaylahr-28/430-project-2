@@ -56,12 +56,16 @@ const LoginWindow = (props) => {
             onSubmit={handleLogin}
             action='/login'
             method="POST"
-            className='mainForm'>
-            <label htmlFor='username'>Username: </label>
-            <input id='user' type='text' name='username' placeholder='username' />
-            <label htmlFor='pass'>Password: </label>
-            <input id='pass' type='password' name='pass' placeholder='password' />
-            <input className='formSubmit' type='submit' value='Sign in' />
+           className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
+            <div className='field'>
+                <label className='label'htmlFor='username'>Username: </label>
+                <input className='control'id='user' type='text' name='username' placeholder='username' />
+            </div>
+            <div className='field'>
+                <label className='label'htmlFor='pass'>Password: </label>
+                <input className='control'id='pass' type='password' name='pass' placeholder='password' />
+           </div>
+           <input className='formSubmit' type='submit' value='Sign in' />
         </form>
     );
 };
@@ -73,19 +77,20 @@ const ChangePassForm = (props) => {
             onSubmit={handleChangePass}
             action='/changePass'
             method="POST"
-            className='mainForm'>
-
-            {/* <label htmlFor='username'>Current Password: </label>
-            <input id='user' type='text' name='username' placeholder='current password' />
-            */}
-
-            <label htmlFor='pass'>New Password: </label>
-            <input id='pass' type='password' name='pass' placeholder='new password' />
-            <label htmlFor='pass'>Confirm New Password: </label>
-            <input id='pass2' type='password' name="pass2" placeholder='retype new password' />
+             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
+           <h3 className='is-size-5'>Change Password</h3>
+            <div class='field'>
+            <label class='label has-text-warning'htmlFor='pass'>New Password: </label>
+            <input class='control'id='pass' type='password' name='pass' placeholder='new password' />
+            </div>  
+             <div class='field'>
+            <label class='label has-text-warning'htmlFor='pass'>Confirm New Password: </label>
+            <input class='control'id='pass2' type='password' name="pass2" placeholder='retype new password' />
+            </div>
+            <div>
             <p class='is-size-7 is-info'>*Changing your password will automatically sign you out.*</p>
-            <input className='formSubmit' type='submit' value='Change Password' />
-
+            <input className='formSubmit button has-background-info my-3' type='submit' value='Change Password' />
+            </div>
         </form>
     );
 };
@@ -93,10 +98,10 @@ const ChangePassForm = (props) => {
 const App = () => {
 
     return (
-        <div>
-            <h3 className='is-size-3 is-warning has-text-weight-bold'>Settings</h3>
+        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 settingsPg'>
+            <h3 className='is-size-3 is-warning has-text-weight-bold my-3'>Settings</h3>
             <ChangePassForm />
-            <button className='button has-background-info'><a class='has-text-white' href="/logout">Log out</a></button>
+            <button className='button has-background-success my-3'><a class='has-text-white' href="/logout">Log out</a></button>
         </div>
     );
 };

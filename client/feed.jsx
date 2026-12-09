@@ -2,7 +2,7 @@ const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
-
+const { Ad } = require('./Ad.jsx');
 const io = require('socket.io-client');
 const socket = io({ autoconnect: false });
 
@@ -107,6 +107,7 @@ const App = () => {
                     triggerReload={() => setReloadFeed(!reloadFeed)}
                     reloadFeed={reloadFeed} />
             </div>
+            <Ad />
         </div>
     );
 };

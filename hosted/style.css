@@ -24,6 +24,45 @@
 
 }
 
+.commissioner {
+    font-family: "Commissioner", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "slnt" 0,
+        "FLAR" 0,
+        "VOLM" 0;
+}
+
+.dela-gothic-one-regular {
+    font-family: "Dela Gothic One", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+html {
+    background: #f0dfa8;
+    /* background: linear-gradient(70deg, rgba(240, 223, 168, 1) 0%, rgba(255, 255, 232, 1) 100%); */
+}
+
+p,
+nav,
+a,
+input,
+label,
+button {
+    font-family: "Commissioner";
+}
+
+h1,
+h2,
+h3,
+h4 {
+
+    font-family: "Dela Gothic One";
+}
+
 #postOverlay .modal-close {
     position: relative !important;
     top: 0 !important;
@@ -73,11 +112,11 @@
     border-radius: 20px;
 }
 
-#createBtn {}
+#createBtn {
+    width: 120px;
+}
 
 #postOverlay {}
-
-
 
 
 #postContentClose {
@@ -114,6 +153,16 @@
 .closeBtn:hover {
     --bulma-button-text-hover-color: #8cffda !important;
     --bulma-button-text-hover-background-color: none !important;
+}
+
+.adContainer {
+    width: 70%;
+    height: 200px;
+    border: 2px solid black;
+}
+
+.settingsPg {
+    gap:20px;
 }
 
 /* 
@@ -160,8 +209,8 @@
 .makePostSubmit {
     /*  box-shadow: 0px 45px 15px rgba(132, 71, 255. .5);
     box-shadow: 0px 5px 10px rgba(132, 71, 255, .5);*/
-
-    background: linear-gradient(160deg, rgba(132, 71, 255, 1) 45%, rgba(52, 27, 125, 1) 100%);
+    background: rgba(52, 27, 125, 1);
+    /* background: linear-gradient(160deg, rgba(132, 71, 255, 1) 45%, rgba(52, 27, 125, 1) 100%);*/
 }
 
 #content {
@@ -196,6 +245,10 @@
 .songTitleRank,
 .songUserDate {}
 
+.songRankStar {
+    align-items: center;
+}
+
 img.postImg {
     /* margin-left: 25px;
     margin-right: 10px; */
@@ -218,7 +271,7 @@ img.postImg {
 .post,
 .user {
     min-width: 600px;
-
+    max-width: 90%;
     border: 2px solid #8CFFDA;
     border-radius: 20px;
     /* 
