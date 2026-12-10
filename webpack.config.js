@@ -7,6 +7,8 @@ module.exports = {
         users: './client/users.jsx',
         feed: './client/feed.jsx',
         settings: './client/settings.jsx',
+        notFound: './client/notFound.jsx',
+        
     },
     module: {
         rules: [

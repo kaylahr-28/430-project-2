@@ -4,7 +4,6 @@ const { useState, useEffect } = React;
 const { createRoot } = require('react-dom/client');
 const { Ad } = require('./Ad.jsx');
 
-
 document.querySelector('.errorClose')?.addEventListener('click', () => {
      helper.hideModal('.errorContainer');
 });

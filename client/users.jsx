@@ -11,11 +11,11 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
 });
 
 const handleFollow = (e, onFollowClick, id) => {
-    let userId = id;
+    let targetId = id;
     e.preventDefault();
      helper.hideModal('.errorContainer');
-    console.log('following this id', userId);
-    helper.sendPost(e.target.action, { userId }, onFollowClick);
+    console.log('following this id', targetId);
+    helper.sendPost(e.target.action, { targetId }, onFollowClick);
     return false;
 }
 
@@ -26,7 +26,6 @@ const UserHeader = (props) => {
 };
 
 const FollowButton = (props) => {
-    //always starts as 'follow' bc its not reading from database at first run..
     const [isFollowed, setIsFollowed] = useState(false);
     const [btnVal, setBtnVal] = useState('Follow')
     useEffect(() => {
@@ -39,9 +38,7 @@ const FollowButton = (props) => {
     const followStatus = async () => {
             const response = await fetch(`/checkFollow/${props.targetId}`);
             const data = await response.json();
-        
         setIsFollowed(data.isFollowed);
-        //console.log('followSTatus is called');
       };
          followStatus();
     },[props.targetId])
@@ -89,9 +86,21 @@ const UserList = (props) => {
         loadUsersFromServer();
     }, [props.reloadUsers]);
 
+    useEffect(() => {
+        //socket.connect();
+
+        //change trigger reload whenever event is sent
+        socket.on('data_changed', props.triggerReload);
+
+        return () => {
+            socket.off('data_changed', props.triggerReload);
+            //  socket.disconnect();
+        };
+    }, []);
+
+
 
     const userNodes = users.map(user => {
-        console.log('the userid', user._id);
         return (<form onSubmit={(e) => {
             handleFollow(e, props.triggerReload, user._id);
         }}

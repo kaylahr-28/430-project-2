@@ -14,6 +14,15 @@ const settingsPage = async (req, res) => {
     return res.render('settings');
 }
 
+const goBack = async (req,res)=>{
+   return res.redirect('back');
+}
+
+const notFoundPage = async(req,res)=>{
+    res.status(404).render('notFound', {
+    page: req.url,
+  }); 
+}
 const getUsers = async (req, res) => {
     try {
         //find all users EXCEPT user's own account
@@ -29,7 +38,7 @@ const getUsers = async (req, res) => {
 
 const getSelf = async (req, res) => {
     try {
-        const myAccount = await Account.findOne({ _id: req.session.account._id });
+        const myAccount = await Account.findById(req.session.account._id);
         return res.json({ following: myAccount.following });
 
     } catch (err) {
@@ -43,13 +52,18 @@ const controlFollow = async (req, res) => {
 
     try {  //find user that is being (un)followed
         //keep as object id
-        const user = mongoose.Types.ObjectId.createFromHexString(req.body.userId);
-        const myAccount = await Account.findOne({ _id: req.session.account._id });
+        const user = req.body.targetId;
+        const myAccount = await Account.findById(req.session.account._id);
         console.log('user:', user);
+         console.log('myAccount:', myAccount);
+ 
+   //making sure theyre all mongo objectids
+       const following = myAccount.following.map( 
+         (id) => new mongoose.Types.ObjectId(String(id)));
 
 
         //if im already following user, unfollow
-        if (myAccount.following.includes(user)) {
+        if (following.includes(user)) {
             myAccount.following.pull(user);
         } else {
             //follow
@@ -75,8 +89,8 @@ const controlFollow = async (req, res) => {
 
 const checkFollow = async(req,res)=>{
     try{
-        console.log(req.params);
-  const user = mongoose.Types.ObjectId.createFromHexString(req.params.userId);
+        console.log(req.params.targetId);
+  const user = mongoose.Types.ObjectId.createFromHexString(req.params.targetId);
         const myAccount = await Account.findOne({ _id: req.session.account._id });
         if (myAccount.following.includes(user)) {
              //following
@@ -193,5 +207,7 @@ module.exports = {
     getUsers,
     getSelf,
     controlFollow,
-    checkFollow
+    checkFollow,
+    notFoundPage,
+    goBack
 }

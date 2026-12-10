@@ -51,7 +51,7 @@ nav,
 a,
 input,
 label,
-button {
+button,textarea {
     font-family: "Commissioner";
 }
 
@@ -61,6 +61,14 @@ h3,
 h4 {
 
     font-family: "Dela Gothic One";
+}
+
+.button {
+    transition: all ease-out .5s;
+}
+
+.button:hover{
+    transform: scale(1.05);
 }
 
 #postOverlay .modal-close {
@@ -98,9 +106,6 @@ h4 {
 #logo {
     height: 40px;
     width: 40px;
-    /* 
-    float: left;
-    border-radius: 8px; */
 }
 
 .hidden {
@@ -116,19 +121,14 @@ h4 {
     width: 120px;
 }
 
-#postOverlay {}
-
-
 #postContentClose {
     border-radius: 20px;
     background: linear-gradient(160deg, rgba(255, 178, 230, 1) 11%, rgba(212, 72, 167, 1) 100%);
-
 }
 
 .postForm {
     width: min(500px, 70%);
     gap: 5px;
-
 
     .field {
         width: 100%;
@@ -142,8 +142,8 @@ h4 {
             }
         }
     }
-
 }
+
 .followBtn{
     width: 100px;
 }
@@ -170,56 +170,12 @@ h4 {
     .formSubmit{
         max-width: 250px;
         margin: 0 auto
-        /* justify-self: center !important; */
     }
 }
 
-/* 
-
-
-.postForm label {
-    display: inline-block;
-    width: 75px;
-    margin: 0 10px;
-    font-size: 1.2em;
-    float: left;
-    color: white;
-}
-
-.postForm input {
-    margin: 0 5px;
-    max-width: 70%;
-}
-
-.makePostSubmit,
-.closePopup {
-    transition: background-color 0.4s ease;
-    display: inline;
-    width: 90px;
-    background-color: #a6acd4;
-    border-radius: 2px;
-    color: white;
-    text-decoration: none;
-}
-
-.makePostSubmit:link,
-.makePostSubmit:visited,
-.makePostSubmit:hover,
-.makePostSubmit:active {
-    color: white;
-}
-
-.makePostSubmit:hover {
-    transition: background-color 0.4s ease;
-    background-color: #a6acd4;
-} */
-
 .navbar,
 .makePostSubmit {
-    /*  box-shadow: 0px 45px 15px rgba(132, 71, 255. .5);
-    box-shadow: 0px 5px 10px rgba(132, 71, 255, .5);*/
     background: rgba(52, 27, 125, 1);
-    /* background: linear-gradient(160deg, rgba(132, 71, 255, 1) 45%, rgba(52, 27, 125, 1) 100%);*/
 }
 
 #content {
@@ -259,13 +215,8 @@ h4 {
 }
 
 img.postImg {
-    /* margin-left: 25px;
-    margin-right: 10px; */
     height: 50px;
     width: 50px;
-    /* border-radius: 4px;
-    margin-top: 10px;
-    float: left; */
 }
 
 .starSvg {
@@ -284,203 +235,10 @@ img.postImg {
     border: 2px solid #8CFFDA;
     border-radius: 20px;
       box-shadow: 4px 5px 10px rgba(47, 186, 142, 0.5);
-    /* 
-    margin: 0 auto;
-    margin-top: 2px;
-    margin-bottom: 2px;
- width: max(90%, 600px);
   
-    padding: 10px;
-    min-height: 60px;
-    overflow: hidden; */
 }
 
 /*div holding all post elements*/
 .postList {
     gap: 2rem;
 }
-
-/* 
-html,
-body {
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
-
-#logo {
-    height: 40px;
-    width: 40;
-    padding-top: 5px;
-    float: left;
-    border-radius: 8px;
-}
-
-nav {
-    width: 100%;
-    height: 50px;
-    background-color: #3f3f74;
-}
-
-nav:nth-child(1) {
-    padding-left: 25px;
-}
-
-.navlink {
-    padding: 5px;
-    padding-top: 12px;
-    padding-left: 20px;
-    color: white;
-    font-size: 1.3em;
-    float: left;
-}
-
-.navlink a,
-.navlink a:link,
-.navlink a:visited,
-.navlink a:hover,
-.navlink a:active {
-    color: white;
-    text-decoration: none;
-    padding: 5px;
-    border-radius: 4px;
-    background-color: #3f3f74;
-    transition: background-color 0.4s ease;
-}
-
-.navlink a:hover {
-    transition: background-color 0.8s ease;
-    background-color: #a6acd4;
-}
-
-.mainForm {
-    height: 300px;
-    width: 350px;
-    margin: 0 auto;
-    padding-top: 350px;
-    font-size: 1.2em;
-}
-
-.mainForm h3 {
-    text-align: center;
-}
-
-.mainForm label {
-    display: inline-block;
-    width: 100px;
-    margin-right: 10px;
-    text-align: right;
-    font-size: 1.2em;
-}
-
-.formSubmit,
-#createBtn {
-    transition: background-color 0.4s ease;
-    display: block;
-    text-align: center;
-    margin: 0 auto;
-    margin-top: 14px;
-    font-size: 1.2em;
-    width: 100px;
-    background-color: #3f3f74;
-    border-radius: 2px;
-    border-color: #66acee;
-    padding: 3px 0px;
-    color: white;
-    text-decoration: none;
-}
-
-.formSubmit:link,
-.formSubmit:visited,
-.formSubmit:hover,
-.formSubmit:active {
-    color: white;
-}
-
-.formSubmit:hover {
-    transition: background-color 0.4s ease;
-    background-color: #338acc;
-}
-
-#user,
-#pass,
-#pass2 {
-    text-align: center;
-    font-size: 1.1em;
-    width: 180px;
-    border-radius: 6px;
-}
-
-#user:focus,
-#pass:focus,
-#pass2:focus {
-    outline: none;
-    box-shadow: 0px 0px 1px 1px #3f3f74;
-}
-
-
-#speech {
-    height: 120px;
-    width: 250px;
-    z-index: 300;
-}
-
-
-
-#posts {
-    width: 40%;
-    min-width: 400px;
-    border: 2px solid #3f3f74;
-    border-radius: 4px;
-    margin: 0 auto;
-    margin-top: 100px;
-}
-
-.post:hover {
-    transition: border-color 0.2s ease-out;
-    border-color: rgba(255, 255, 255, 0.8);
-    transition: background-color 2.6s ease-out;
-    background-color: #66bfff;
-}
-
-h3.emptyPosts {
-    width: 400px;
-    font-size: 1.5em;
-    margin: 0 auto;
-    text-align: center;
-    margin-top: 18px;
-}
-
-h3.songTitle {
-    float: left;
-    width: 200px;
-    font-weight: bold;
-    padding-left: 65px;
-    font-size: 1.5em;
-}
-
-.songDesc {
-    float: left;
-    font-weight: bold;
-    margin-left: 10px;
-    font-size: 1.5em;
-}
-
-h3.songRank {
-    float: right;
-    text-align: left;
-
-    font-weight: bold;
-    padding-right: 40px;
-    font-size: 1.5em;
-}
-
-.post:first-child {
-    margin-top: 10px;
-}
-
-.post:last-child {
-    margin-bottom: 10px;
-} */

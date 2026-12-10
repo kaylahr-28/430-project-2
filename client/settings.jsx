@@ -11,27 +11,10 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
      helper.hideModal('.errorContainer');
 });
 
-const handleLogin = (e) => {
-    e.preventDefault();
-     helper.hideModal('.errorContainer');
-
-    const username = e.target.querySelector('#user').value;
-    const pass = e.target.querySelector("#pass").value;
-
-    if (!username || !pass) {
-        helper.handleError('Username or password is empty!');
-        return false;
-    }
-
-    helper.sendPost(e.target.action, { username, pass });
-    return false;
-}
-
 const handleChangePass = (e) => {
     e.preventDefault();
      helper.hideModal('.errorContainer');
 
-    //  const oldPass = e.target.querySelector("#user").value;
     const pass = e.target.querySelector("#pass").value;
     const pass2 = e.target.querySelector("#pass2").value;
 
@@ -48,27 +31,6 @@ const handleChangePass = (e) => {
     helper.sendPost(e.target.action, { pass, pass2 });
     return false;
 }
-
-const LoginWindow = (props) => {
-    return (
-        <form id='loginForm'
-            name='loginForm'
-            onSubmit={handleLogin}
-            action='/login'
-            method="POST"
-           className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
-            <div className='field'>
-                <label className='label'htmlFor='username'>Username: </label>
-                <input className='control'id='user' type='text' name='username' placeholder='username' />
-            </div>
-            <div className='field'>
-                <label className='label'htmlFor='pass'>Password: </label>
-                <input className='control'id='pass' type='password' name='pass' placeholder='password' />
-           </div>
-           <input className='formSubmit' type='submit' value='Sign in' />
-        </form>
-    );
-};
 
 const ChangePassForm = (props) => {
     return (

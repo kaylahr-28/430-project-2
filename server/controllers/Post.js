@@ -33,8 +33,13 @@ const makePost = async (req, res) => {
          const io = req.app.get('io');
         await newPost.save();
         io.emit('data_changed', newPost);
-        return res.status(201).json({ title: newPost.title, artist: newPost.artist, rank: newPost.rank, desc: newPost.desc ? newPost.desc : '', date: newPost.date, username:newPost.username });
-        //  return res.json({ redirect: '/maker' });
+        return res.status(201).json({ owner: newPost.owner,
+            title: newPost.title, 
+            artist: newPost.artist, 
+            rank: newPost.rank, 
+            desc: newPost.desc ? newPost.desc : '', 
+            date: newPost.date, 
+            username:newPost.username });
     } catch (err) {
         console.log(err);
         if (err.code === 11000) {
@@ -55,17 +60,19 @@ const getPosts = async (req, res) => {
     }
 };
 
-
 const getFeed = async (req, res) => {
     try {
-        //usecreatehexfrom string maybe, or get string out of the array
-        //find all users in the following array
-        const following = req.session.account.following.map(id => mongoose.Types.ObjectId.createFromHexString(id));
-        const query = { owner: { $in: following } };
+        
+        const myAccount = await Account.findById(req.session.account._id);
+        console.log('myAccount',myAccount);
 
-       // console.log('the query:', following);
-        const docs = await Post.find(query).lean().exec();
-      //  console.log('feed', docs);
+        //making sure theyre all mongo objectids
+       const following = myAccount.following.map( 
+         (id) => new mongoose.Types.ObjectId(String(id)));
+
+        //find all posts made by users in the following array
+       const docs = await Post.find({ owner: { $in: following } }).sort({ createdAt: -1 }).lean().exec();
+      
         return res.json({ feed: docs });
     } catch (err) {
         console.log(err);
@@ -73,28 +80,7 @@ const getFeed = async (req, res) => {
     }
 };
 
-const checkFeed = async(req,res)=>{
-    try{
-        console.log(req.params);
-
-  const user = mongoose.Types.ObjectId.createFromHexString(req.params.userId);
-        const myAccount = await Account.findOne({ _id: req.session.account._id });
-        if (myAccount.following.includes(user)) {
-             //following
-            return res.status(200).json({ isFollowed:true });
-        } else {
-         //not following
-       return res.status(200).json({ isFollowed:false });
-        };
-    }catch(err){
-     console.log(err);
-
-        return res.status(500).json({ error: 'Error occurred while getting followed info' });
-   
-    }
-
-}
 
 module.exports = {
-    makerPage, makePost, getPosts, getFeed, feedPage, checkFeed
+    makerPage, makePost, getPosts, getFeed, feedPage
 };
