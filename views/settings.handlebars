@@ -14,7 +14,9 @@
 </head>
 
 <body>
-  <nav class="navbar is-fixed-top is-flex is-flex-direction-row">
+  <nav class="navbar is-fixed-top is-flex is-flex-direction-row is-justify-content-space-between has-background-success">
+      <div class="is-flex is-align-items-center">
+
     <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
         src="/assets/img/musicnote.png" alt="music note logo" />
     </a>
@@ -25,9 +27,11 @@
     </div>
     <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-warning' href="/users">Users</a>
     </div>
-
     <div class="is-flex is-align-items-center navlink navbar-item has-text-weight-bold"><a href="/settings">Settings</a>
     </div>
+</div>
+ <div class="is-flex is-align-items-center mr-4">Signed in as <span
+        class="ml-2 has-text-weight-bold has-text-link">{{username}}</span></div>
 
   </nav>
 

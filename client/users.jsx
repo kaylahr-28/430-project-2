@@ -121,7 +121,7 @@ const UserList = (props) => {
                         <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
                         <h3 className='username is-size-4 p-3 has-text-weight-bold'>{user.username}</h3>
                     </div>
-                    <h4>Joined {formatDate(user.dateCreated)}</h4>
+                    <h4 className='has-text-primary'>Joined {formatDate(user.dateCreated)}</h4>
                 </div>
                 {/* pass target id to follow btn*/}
                 <FollowButton

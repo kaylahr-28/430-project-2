@@ -46,9 +46,9 @@ const PostNode = (props)=>{
                 {props.desc ? <p className='songDesc is-size-4'>{props.desc}</p> : <></>}
                 <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
                     <div className='is-flex is-flex-direction-row is-align-items-center'> <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                        <h4 className='p-3 has-text-weight-bold'>{props.username}</h4>
+                        <h4 className='p-3 has-text-weight-bold has-text-primary'>{props.username}</h4>
                     </div>
-                    <h4 className='is-size-5'>{formatDate(props.dateCreated)}</h4>
+                    <h4 className='is-size-5 has-text-primary'>{formatDate(props.dateCreated)}</h4>
                 </div>
                 </div>
     );

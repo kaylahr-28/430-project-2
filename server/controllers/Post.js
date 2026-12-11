@@ -5,11 +5,15 @@ const mongoose = require('mongoose');
 
 
 const makerPage = async (req, res) => {
-    return res.render('app');
+    return res.render('app',{
+        username: req.session.account.username
+    });
 };
 
 const feedPage = async (req, res) => {
-    return res.render('feed');
+    return res.render('feed',{
+        username: req.session.account.username
+    });
 }
 
 //controls creation of a post

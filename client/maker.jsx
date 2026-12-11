@@ -150,7 +150,7 @@ const PostList = (props) => {
     }, [props.reloadPosts]);
 
     const postNodes = posts.length === 0 ?
-        <h3 className='emptyPosts has-text-weight-bold has-text-primary'>No Posts Yet...</h3>
+        <h3 className='emptyPosts has-text-weight-bold has-text-primary mb-6'>No Posts Yet...</h3>
         : posts.map(post => {
             return (
                 <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
@@ -184,7 +184,7 @@ const PostList = (props) => {
                     onShowPopup={props.onShowPopup} />
                 <Ad />
             </div> :
-            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
+            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center mt-6'>
 
                 <CreatePostBtn
                     onShowPopup={props.onShowPopup} />
@@ -200,7 +200,7 @@ const App = () => {
 
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
-            <h1 className='is-size-1 has-text-primary has-text-weight-bold my-6'>My Posts</h1>
+            <h1 className='is-size-1 has-text-primary has-text-weight-bold mt-6'>My Posts</h1>
 
             {showPopup ? <div id="makePost">
                 <PostForm

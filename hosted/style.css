@@ -84,6 +84,14 @@ h4 {
     display: none !important;
 }
 
+.errorContent {
+    width: 500px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #8cffda 11%, rgba(47, 186, 142, 1) 100%);
+    box-shadow: 4px 5px 10px rgba(47, 186, 142, 0.5);
+
+}
+
 .errorContent .modal-close {
     position: relative !important;
     width: 30px;
@@ -95,6 +103,12 @@ h4 {
 
 .errorContent h2 {
     margin: 0 auto;
+  background-image: linear-gradient(160deg,rgba(132, 71, 255, 1) 0%, rgba(61, 16, 102, 1) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: inline-block;
 }
 
 .errorContent .modal-close::before,
@@ -113,19 +127,16 @@ h4 {
     display: none;
 }
 
-.errorContent {
-    width: 500px;
-    border-radius: 20px;
-}
 
 #createBtn {
     width: 120px;
-    border:1px solid #150722;
+    border: 1px solid #150722;
 }
 
 #postContentClose {
     border-radius: 20px;
     background: linear-gradient(160deg, rgba(255, 178, 230, 1) 11%, rgba(212, 72, 167, 1) 100%);
+    box-shadow: 4px 5px 10px rgba(212, 72, 167, .7);
 }
 
 .postForm {
@@ -135,26 +146,18 @@ h4 {
     .field {
         width: 100%;
         margin: 0 auto;
-
-        /* .control {
-
-            input,
-            textarea {
-                width: 100%;
-                border-radius: 5px;
-                border: 1px solid #150722;
-                padding: .3rem;
-            }
-        } */
     }
 }
 
-#passForm .control, #signupForm .control,
-#loginForm .control, .postForm .control{
-         width: 100%;
-                border-radius: 5px;
-                border: 1px solid #150722;
-                padding: .3rem;
+#passForm .control,
+#signupForm .control,
+#loginForm .control,
+.postForm .control input,
+.postForm .control textarea {
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #150722;
+    padding: .3rem;
 }
 
 .followBtn {
@@ -191,9 +194,9 @@ h4 {
     }
 }
 
- .loginPg h1 {
+.loginPg h1 {
     font-size: 4rem;
-} 
+}
 
 #settingsPassContainer {
     width: 100%;
@@ -209,7 +212,7 @@ h4 {
     border-bottom: 2px solid rgb(212, 72, 167);
     box-shadow: 4px 5px 10px rgba(212, 72, 167, .7);
     background: linear-gradient(160deg, rgba(255, 178, 230, 1) 9%, rgba(212, 72, 167, 1) 100%);
-   }
+}
 
 
 #content {
@@ -235,7 +238,8 @@ h4 {
     }
 }
 
-.makerPg, .feedPg {
+.makerPg,
+.feedPg {
     margin: 0 auto;
 
 }
@@ -272,7 +276,7 @@ img.postImg {
     border: 2px solid #8CFFDA;
     box-shadow: 4px 5px 10px rgba(47, 186, 142, 0.5);
     background: #D972FF;
-    background: linear-gradient(180deg, rgba(217, 114, 255, 1) 0%,rgba(160, 71, 255, 1) 100%);
+    background: linear-gradient(180deg, rgba(217, 114, 255, 1) 0%, rgba(160, 71, 255, 1) 100%);
 }
 
 .post {

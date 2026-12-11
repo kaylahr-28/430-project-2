@@ -14,7 +14,8 @@
 </head>
 
 <body>
-  <nav class="navbar is-fixed-top is-flex is-flex-direction-row has-background-success">
+  <nav class="navbar is-fixed-top is-flex is-flex-direction-row is-justify-content-space-between has-background-success">
+    <div class="is-flex is-align-items-center">
     <a class='is-flex is-align-items-center navbar-brand px-2' href="/login"><img id="logo"
         src="/assets/img/musicnote.png" alt="music note logo" />
     </a>
@@ -28,6 +29,9 @@
     <div class="is-flex is-align-items-center navlink navbar-item"><a class='has-text-warning'
         href="/settings">Settings</a>
     </div>
+    </div>
+    <div class="is-flex is-align-items-center mr-4">Signed in as <span
+        class="ml-2 has-text-weight-bold has-text-link">{{username}}</span></div>
 
   </nav>
 
@@ -43,7 +47,7 @@
         <button class="modal-close is-large errorClose" aria-label="close"></button>
       </div>
       <h2 class='has-text-info is-size-3 has-text-weight-bold'>Error</h2>
-      <h4 id='errorMessage'class="is-size-5 m-3 mb-5 is-text-warning has-text-centered"></h4>
+      <h4 id='errorMessage' class="is-size-5 m-3 mb-5 is-text-warning has-text-centered"></h4>
     </div>
   </div>
   <script src="/socket.io/socket.io.js"></script>
