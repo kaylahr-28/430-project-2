@@ -38,13 +38,13 @@ const handleChangePass = (e) => {
  */
 const ChangePassForm = (props) => {
     return (
-        <form id='signupForm'
-            name='signupForm'
+        <form id='passForm'
+            name='passForm'
             onSubmit={handleChangePass}
             action='/changePass'
             method="POST"
              className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
-           <h3 className='is-size-5'>Change Password</h3>
+           <h3 className='is-size-5 mt-3 mb-5'>Change Password</h3>
             <div class='field'>
             <label class='label has-text-warning'htmlFor='pass'>New Password: </label>
             <input class='control'id='pass' type='password' name='pass' placeholder='new password' />
@@ -54,7 +54,7 @@ const ChangePassForm = (props) => {
             <input class='control'id='pass2' type='password' name="pass2" placeholder='retype new password' />
             </div>
             <div id='settingsPassContainer'className='is-flex is-flex-direction-column is-justify-content-center'>
-            <p class='is-size-7 has-text-success has-text-centered'>*Changing your password will automatically sign you out!*</p>
+            <p class='is-size-7 has-text-link has-text-centered mb-4'>*Changing your password will automatically sign you out!*</p>
             <input className='button has-background-success my-3 formSubmit' type='submit' value='Change Password' />
            </div>
         </form>
@@ -64,7 +64,7 @@ const ChangePassForm = (props) => {
 const App = () => {
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 settingsPg'>
-            <h3 className='is-size-3 is-warning has-text-weight-bold my-3'>Settings</h3>
+            <h3 className='is-size-1 has-text-primary has-text-weight-bold my-6'>Settings</h3>
             <ChangePassForm />
             <button className='button has-background-success my-3'><a class='has-text-white' href="/logout">Log out</a></button>
         </div>

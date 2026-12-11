@@ -14,14 +14,14 @@ const settingsPage = async (req, res) => {
     return res.render('settings');
 }
 
-const goBack = async (req,res)=>{
-   return res.redirect('back');
+const goBack = async (req, res) => {
+    return res.redirect('back');
 }
 
-const notFoundPage = async(req,res)=>{
+const notFoundPage = async (req, res) => {
     res.status(404).render('notFound', {
-    page: req.url,
-  }); 
+        page: req.url,
+    });
 }
 
 const getUsers = async (req, res) => {
@@ -59,15 +59,15 @@ const controlFollow = async (req, res) => {
         const user = req.body.targetId;
         const myAccount = await Account.findById(req.session.account._id);
         console.log('user:', user);
-         console.log('myAccount:', myAccount);
- 
-   //making sure theyre all mongo objectids
-       const following = myAccount.following.map( 
-         (id) => new mongoose.Types.ObjectId(String(id)));
+        console.log('myAccount:', myAccount);
+
+        //making sure theyre all mongo objectids
+        const following = myAccount.following.map(
+            (id) => new mongoose.Types.ObjectId(String(id)));
 
 
         //if im already following user, unfollow
-        if (following.includes(user)) {
+        if (myAccount.following.includes(user)) {
             myAccount.following.pull(user);
         } else {
             //follow
@@ -92,21 +92,21 @@ const controlFollow = async (req, res) => {
 }
 
 //checks if a user is in the following array. if so, returns isFollowed: true. otherwise false
-const checkFollow = async(req,res)=>{
-    try{
+const checkFollow = async (req, res) => {
+    try {
         console.log(req.params.targetId);
-  const user = mongoose.Types.ObjectId.createFromHexString(req.params.targetId);
+        const user = mongoose.Types.ObjectId.createFromHexString(req.params.targetId);
         const myAccount = await Account.findOne({ _id: req.session.account._id });
         if (myAccount.following.includes(user)) {
-             //following
-            return res.status(200).json({ isFollowed:true });
+            //following
+            return res.status(200).json({ isFollowed: true });
         } else {
-         //not following
-       return res.status(200).json({ isFollowed:false });
+            //not following
+            return res.status(200).json({ isFollowed: false });
         };
 
-    } catch(err){
-     console.log(err);
+    } catch (err) {
+        console.log(err);
         return res.status(500).json({ error: 'Error occurred while getting followed info' });
     }
 

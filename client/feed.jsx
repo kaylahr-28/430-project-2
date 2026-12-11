@@ -107,7 +107,7 @@ const FeedList = (props) => {
     return ( 
           props.feed.length === 0?
            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
-                <h3 className='emptyPosts has-text-warning has-text-centered'>Your feed is looking quiet ...</h3>
+                <h3 className='emptyPosts has-text-primary has-text-centered'>Your feed is looking quiet ...</h3>
                 <Ad/>
             </div>
         :
@@ -125,8 +125,8 @@ const App = () => {
       const [feed, setFeed] = useState([]);
 
     return (
-        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
-                    <h1 className='has-text-warning is-size-3 has-text-weight-bold'>My Feed</h1>
+        <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 feedPg'>
+                    <h1 className='is-size-1 has-text-primary has-text-weight-bold mt-6'>My Feed</h1>
             <div id='posts'>
                 <FeedList
                     triggerReload={() => setReloadFeed(!reloadFeed)}

@@ -3,7 +3,7 @@
  */
 const helper = require('./helper.js');
 const React = require('react');
-const { useState} = React;
+const { useState } = React;
 import { createRoot } from 'react-dom/client';
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
@@ -13,7 +13,7 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
 //called on form submit, logs user in
 const handleLogin = (e) => {
     e.preventDefault();
-     helper.hideModal('.errorContainer');
+    helper.hideModal('.errorContainer');
 
     const username = e.target.querySelector('#user').value;
     const pass = e.target.querySelector("#pass").value;
@@ -30,7 +30,7 @@ const handleLogin = (e) => {
 //called on form submit, signs user up and logs them in
 const handleSignup = (e) => {
     e.preventDefault();
-     helper.hideModal('.errorContainer');
+    helper.hideModal('.errorContainer');
 
     const username = e.target.querySelector("#user").value;
     const pass = e.target.querySelector("#pass").value;
@@ -65,7 +65,7 @@ const LoginWindow = (props) => {
             method="POST"
             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
             <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Login</h2>
-            <p>Don't have an account? <button id='signupButton' onClick={props.setLoginFalse} className='navlink has-text-success is-underlined'>Sign Up</button></p>
+            <p>Don't have an account? <button id='signupButton' onClick={props.setLoginFalse} className='navlink has-text-link is-underlined'>Sign Up</button></p>
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='username'>Username </label>
                 <input className='control' id='user' type='text' name='username' placeholder='username' />
@@ -88,7 +88,7 @@ const SignupWindow = (props) => {
             method="POST"
             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
             <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Sign Up</h2>
-            <p>Already have an account? <button id='loginButton' onClick={props.setLoginTrue} className='navlink has-text-success is-underlined'>Log In</button></p>
+            <p>Already have an account? <button id='loginButton' onClick={props.setLoginTrue} className='navlink has-text-link is-underlined'>Log In</button></p>
 
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='username'>Username </label>
@@ -126,10 +126,22 @@ const Windows = (props) => {
     </>);
 };
 
+const App = () => {
+    return (
+        <div className='is-flex is-flex-direction-column is-justify-content-center loginPg'>
+            <div className='is-flex is-flex-direction-column is-justify-content-center'>
+                <h1 className='has-text-info has-text-centered'>Harmonize</h1>
+                <h4 className='has-text-primary has-text-centered'>What's your tune?</h4>
+            </div>
+            <Windows />
+        </div>
+    );
+}
+
 const init = () => {
 
     const root = createRoot(document.getElementById('content'));
-    root.render(<Windows />);
+    root.render(<App />);
 };
 
 window.onload = init;

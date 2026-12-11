@@ -115,9 +115,9 @@ const UserList = (props) => {
             action='/controlFollow'
             method='POST'
             className='postForm'>
-            <div key={user._id} className='user is-flex is-flex-direction-row is-justify-content-space-between has-background-info p-3 has-text-warning'>
+            <div key={user._id} className='is-flex is-flex-direction-row is-justify-content-space-between p-3 has-text-warning user'>
                 <div className='is-flex is-flex-direction-column'>
-                    <div className='is-flex is-flex-direction-row'>
+                    <div className='is-flex is-flex-direction-row is-align-items-center'>
                         <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
                         <h3 className='username is-size-4 p-3 has-text-weight-bold'>{user.username}</h3>
                     </div>
@@ -134,7 +134,7 @@ const UserList = (props) => {
           users.length === 0 ?
         
             <div className='postList is-flex is-flex-direction-column is-justify-content-center'>
-                <h3 className='emptyPosts has-text-centered'>No Other Users Yet...</h3>
+                <h3 className='emptyPosts has-text-centered has-text-primary'>No Other Users Yet...</h3>
                 <Ad/>
             </div>
     :
@@ -149,7 +149,7 @@ const App = () => {
     const [reloadUsers, setReloadUsers] = useState(false);
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3'>
-                   <h1 className='has-text-warning is-size-3 has-text-weight-bold'>All Users</h1>
+                   <h1 className='has-text-primary is-size-1 has-text-weight-bold mt-6'>All Users</h1>
             <div id='posts'>
                 <UserList
                     triggerReload={() => setReloadUsers(!reloadUsers)}

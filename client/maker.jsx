@@ -150,15 +150,15 @@ const PostList = (props) => {
     }, [props.reloadPosts]);
 
     const postNodes = posts.length === 0 ?
-        <h3 className='emptyPosts has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
+        <h3 className='emptyPosts has-text-weight-bold has-text-primary'>No Posts Yet...</h3>
         : posts.map(post => {
             return (
                 <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
                     <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
                         <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} - {post.artist}</h3>
                         <div className='is-flex is-flex-direction-row songRankStar'>
-                            <h3 className='songRank is-size-3 pl-3'>{post.rank}/5</h3>
-                            <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3 m-1' />
+                            <h3 className='songRank is-size-3 pl-3 has-text-link has-text-right'>{post.rank}</h3>
+                            <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3 mx-1 mt-1' />
                         </div>
                     </div>
                     {/**if a description was given, add it to display */}
@@ -166,9 +166,9 @@ const PostList = (props) => {
                     <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
                         <div className='is-flex is-flex-direction-row is-align-items-center'>
                             <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                            <h4 className='p-3 has-text-weight-bold is-size-5'>{post.username}</h4>
+                            <h4 className='p-3 has-text-weight-bold is-size-5 has-text-primary'>{post.username}</h4>
                         </div>
-                        <h4 className='is-size-6'>{formatDate(post.dateCreated)}</h4>
+                        <h4 className='is-size-6 has-text-primary'>{formatDate(post.dateCreated)}</h4>
                     </div>
                 </div>
 
@@ -200,7 +200,7 @@ const App = () => {
 
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
-            <h3 className='is-size-3 has-text-warning has-text-weight-bold'>My Posts</h3>
+            <h1 className='is-size-1 has-text-primary has-text-weight-bold my-6'>My Posts</h1>
 
             {showPopup ? <div id="makePost">
                 <PostForm
