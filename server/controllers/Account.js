@@ -146,6 +146,15 @@ const signup = async (req, res) => {
         return res.status(400).json({ error: 'Passwords do not match!' });
     }
 
+     if (pass.length <8 ||pass.length>24){
+              return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
+    }
+
+
+     if (username.length <3 ||username.length>24){
+              return res.status(400).json({ error: 'Username must be between 3-24 characters!' });
+    }
+
     try {
         const hash = await Account.generateHash(pass);
         const newAccount = new Account({ username, password: hash });
@@ -174,6 +183,11 @@ const changePass = async (req, res) => {
 
     if (pass !== pass2) {
         return res.status(400).json({ error: 'Passwords do not match!' });
+    }
+
+    if (pass.length <8 ||pass.length>24){
+              return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
+  
     }
 
     try {

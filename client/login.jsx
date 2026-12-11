@@ -92,11 +92,11 @@ const SignupWindow = (props) => {
 
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='username'>Username </label>
-                <input className='control' id='user' type='text' name='username' placeholder='username' />
+                <input className='control' id='user' type='text' name='username' placeholder='must be between 3-24 characters' />
             </div>
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='pass'>Password </label>
-                <input className='control' id='pass' type='password' name='pass' placeholder='password' />
+                <input className='control' id='pass' type='password' name='pass'  placeholder='must be between 8-24 characters'  />
             </div>
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='pass'>Confirm Password </label>

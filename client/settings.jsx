@@ -46,11 +46,11 @@ const ChangePassForm = (props) => {
              className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
            <h3 className='is-size-5 mt-3 mb-5'>Change Password</h3>
             <div class='field'>
-            <label class='label has-text-warning'htmlFor='pass'>New Password: </label>
-            <input class='control'id='pass' type='password' name='pass' placeholder='new password' />
+            <label class='label has-text-warning'htmlFor='pass'>New Password </label>
+            <input class='control'id='pass' type='password' name='pass' placeholder='must be between 8-24 characters' />
             </div>  
              <div class='field'>
-            <label class='label has-text-warning'htmlFor='pass'>Confirm New Password: </label>
+            <label class='label has-text-warning'htmlFor='pass'>Confirm New Password </label>
             <input class='control'id='pass2' type='password' name="pass2" placeholder='retype new password' />
             </div>
             <div id='settingsPassContainer'className='is-flex is-flex-direction-column is-justify-content-center'>
