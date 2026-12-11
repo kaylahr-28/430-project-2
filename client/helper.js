@@ -36,11 +36,12 @@ const sendPost = async (url, data, handler) => {
     }
 };
 
+//shows specific html element
 const showModal = (selector) => {
     document.querySelector(selector).classList.add('is-active');
-
 }
 
+//hides specific html element
 const hideModal = (selector) => {
     document.querySelector(selector).classList.remove('is-active');
 };

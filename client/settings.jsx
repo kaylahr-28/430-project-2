@@ -1,8 +1,6 @@
-//First, we will require our helper code into this
-// file(which we can do because of webpack), as well as
-// the React and ReactDOM / client libraries.We will 
-
-// grab the functions we need out of them
+/**
+ * settings: componen for settings page. contains change password form and logout button
+ */
 const helper = require('./helper.js');
 const React = require('react');
 import { createRoot } from 'react-dom/client';
@@ -11,6 +9,7 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
      helper.hideModal('.errorContainer');
 });
 
+//called on change pass form submit
 const handleChangePass = (e) => {
     e.preventDefault();
      helper.hideModal('.errorContainer');
@@ -32,6 +31,11 @@ const handleChangePass = (e) => {
     return false;
 }
 
+/**
+ * ChangePassForm: form for changing a user's password
+ * @param {*} props 
+ * @returns 
+ */
 const ChangePassForm = (props) => {
     return (
         <form id='signupForm'
@@ -58,7 +62,6 @@ const ChangePassForm = (props) => {
 };
 
 const App = () => {
-
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 settingsPg'>
             <h3 className='is-size-3 is-warning has-text-weight-bold my-3'>Settings</h3>

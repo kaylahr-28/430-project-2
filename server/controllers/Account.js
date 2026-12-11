@@ -23,6 +23,7 @@ const notFoundPage = async(req,res)=>{
     page: req.url,
   }); 
 }
+
 const getUsers = async (req, res) => {
     try {
         //find all users EXCEPT user's own account
@@ -36,6 +37,7 @@ const getUsers = async (req, res) => {
     }
 };
 
+//returns following array of user
 const getSelf = async (req, res) => {
     try {
         const myAccount = await Account.findById(req.session.account._id);
@@ -48,6 +50,8 @@ const getSelf = async (req, res) => {
 
     }
 }
+
+//adds/removes user from following array
 const controlFollow = async (req, res) => {
 
     try {  //find user that is being (un)followed
@@ -87,6 +91,7 @@ const controlFollow = async (req, res) => {
     }
 }
 
+//checks if a user is in the following array. if so, returns isFollowed: true. otherwise false
 const checkFollow = async(req,res)=>{
     try{
         console.log(req.params.targetId);
@@ -99,11 +104,10 @@ const checkFollow = async(req,res)=>{
          //not following
        return res.status(200).json({ isFollowed:false });
         };
-    }catch(err){
-     console.log(err);
 
+    } catch(err){
+     console.log(err);
         return res.status(500).json({ error: 'Error occurred while getting followed info' });
-   
     }
 
 }
@@ -164,6 +168,7 @@ const signup = async (req, res) => {
     }
 };
 
+//replaces old password with newly created password, then logs user out
 const changePass = async (req, res) => {
     const oldPass = `${req.body.oldPass}`;
     const pass = `${req.body.pass}`;
@@ -193,7 +198,6 @@ const changePass = async (req, res) => {
         }
         return res.status(500).json({ error: 'An error occurred!' });
     }
-
 }
 
 module.exports = {

@@ -1,8 +1,6 @@
-//First, we will require our helper code into this
-// file(which we can do because of webpack), as well as
-// the React and ReactDOM / client libraries.We will 
-
-// grab the functions we need out of them
+/**
+ * login: component for login/signup page. can toggle between login form and signup form on link click
+ */
 const helper = require('./helper.js');
 const React = require('react');
 const { useState} = React;
@@ -12,7 +10,7 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
     helper.hideModal('.errorContainer');
 });
 
-
+//called on form submit, logs user in
 const handleLogin = (e) => {
     e.preventDefault();
      helper.hideModal('.errorContainer');
@@ -29,6 +27,7 @@ const handleLogin = (e) => {
     return false;
 }
 
+//called on form submit, signs user up and logs them in
 const handleSignup = (e) => {
     e.preventDefault();
      helper.hideModal('.errorContainer');
@@ -51,6 +50,11 @@ const handleSignup = (e) => {
     return false;
 }
 
+/**
+ * LoginWindow: displays form for logging in
+ * @param {*} props 
+ * @returns 
+ */
 const LoginWindow = (props) => {
     return (
         <form id='loginForm'
@@ -103,6 +107,11 @@ const SignupWindow = (props) => {
     );
 };
 
+/**
+ * Windows: controls toggle between login and signup windows
+ * @param {*} props 
+ * @returns 
+ */
 const Windows = (props) => {
     const [isLogin, setIsLogin] = useState(true);
 
@@ -120,8 +129,6 @@ const Windows = (props) => {
 const init = () => {
 
     const root = createRoot(document.getElementById('content'));
-
-
     root.render(<Windows />);
 };
 

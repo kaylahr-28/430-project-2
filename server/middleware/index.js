@@ -12,14 +12,13 @@ const requiresLogout = (req, res, next) => {
     return next();
 }
 
+//redirects user appropriately after reaching a notfound page
 const notFoundRequire =(req,res)=>{
     if (req.session.account) {
         return res.redirect('/maker');
     } else {
         return res.redirect('/');
-    }
-  // return res.redirect('/notFound');
-    
+    }    
 }
 
 const requiresSecure = (req, res, next) => {

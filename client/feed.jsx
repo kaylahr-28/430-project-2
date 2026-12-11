@@ -1,3 +1,6 @@
+/**
+ * feed: component for feed page. displays posts from users that are followed
+ */
 const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
@@ -10,13 +13,12 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
    helper.hideModal('.errorContainer');
 });
 
-
-const FeedHeader = (props) => {
-    return (
-        <h1 className='has-text-warning is-size-3 has-text-weight-bold'>My Feed</h1>
-    );
-};
-
+/**
+ * PostNode: holds information for each post. isFeed variable represents 
+ * if the post should be included within the user's feed 
+ * @param {*} props 
+ * @returns div of post info
+ */
 const PostNode = (props)=>{ 
     const [isFeed, setIsFeed]=useState(true);
     const formatDate = (date) => {
@@ -28,6 +30,7 @@ const PostNode = (props)=>{
         return dateFormat.format(date);
     }
  
+    //do not show post info if it isnt supposed to be in this user's feed
     if (!isFeed)return null;
 
     return (
@@ -51,8 +54,14 @@ const PostNode = (props)=>{
     );
 }
 
+/**
+ * FeedList: receives feed variable as a prop and generates divs 
+ * for all posts in the feed
+ * @param {*} props feed, setFeed, reloadFeed, triggerReload
+ * @returns list of posts
+ */
 const FeedList = (props) => {
-
+    //fetches feed from server, called whenever reloadFeed is changed
     useEffect(() => {
         const loadFeedFromServer = async () => {
             const response = await fetch('/getFeed');
@@ -63,8 +72,8 @@ const FeedList = (props) => {
         };
         loadFeedFromServer();
     }, [props.reloadFeed]);
-    //watch account for changes and update feed whenever there's a change
 
+    //watch account for changes and update feed whenever there's a change
     useEffect(() => {
          socket.connect();
 
@@ -94,7 +103,7 @@ const FeedList = (props) => {
         );
     });
 
-
+    //different arrangement of ad and content based on whether feed is empty or not
     return ( 
           props.feed.length === 0?
            <div className='postList is-flex is-flex-direction-column is-justify-content-center is-align-items-center'>
@@ -117,7 +126,7 @@ const App = () => {
 
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3 makerPg'>
-            <FeedHeader />
+                    <h1 className='has-text-warning is-size-3 has-text-weight-bold'>My Feed</h1>
             <div id='posts'>
                 <FeedList
                     triggerReload={() => setReloadFeed(!reloadFeed)}

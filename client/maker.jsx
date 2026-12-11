@@ -1,3 +1,6 @@
+/**
+ * maker: Create Post page. displays user's posts and lets them create more
+ */
 const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
@@ -8,6 +11,7 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
      helper.hideModal('.errorContainer');
 });
 
+//called on form submit
 const handlePost = (e, onPostAdded, closePopup) => {
 
     e.preventDefault();
@@ -30,16 +34,26 @@ const handlePost = (e, onPostAdded, closePopup) => {
     return false;
 }
 
+/**
+ * CreatePostBtn: button on create post form, calls callback function
+ * @param {*} onShowPopup 
+ * @returns 
+ */
 const CreatePostBtn = ({ onShowPopup }) => {
     return (
         <button id='createBtn' className="button is-success has-text-white px-3 mx-3" onClick={onShowPopup}>Create Post!</button>
     );
 }
 
+/**
+ * PostForm: popup form for creating a post.
+ * @param {*} props 
+ * @returns 
+ */
 const PostForm = (props) => {
 
+    //controls visibility of popup based on showPopup value
     useEffect(() => {
-
         if (props.showPopup) {
             helper?.showModal('#postOverlay');
         } else {
@@ -47,6 +61,7 @@ const PostForm = (props) => {
 
         }
     }, [props.showPopup]);
+
     return (
         <div id="postOverlay" className='modal'>
             <div class="modal-background"></div>
@@ -93,11 +108,14 @@ const PostForm = (props) => {
                 </form>
             </div>
         </div>
-
     );
-
 };
 
+/**
+ * PostList: generates list of divs for each post created by the user
+ * @param {*} props 
+ * @returns 
+ */
 const PostList = (props) => {
     const [posts, setPosts] = useState(props.posts);
 
@@ -112,17 +130,16 @@ const PostList = (props) => {
 
     //open and close create post popup
     useEffect(() => {
-
         if (props.showPopup) {
             helper?.showModal('#postOverlay');
         } else {
             if (document.getElementById('postOverlay')) {
                 helper?.hideModal('#postOverlay');
-
             }
         }
     }, [props.showPopup]);
 
+    //fetches posts from server
     useEffect(() => {
         const loadPostsFromServer = async () => {
             const response = await fetch('/getPosts');
@@ -133,10 +150,7 @@ const PostList = (props) => {
     }, [props.reloadPosts]);
 
     const postNodes = posts.length === 0 ?
-
         <h3 className='emptyPosts has-text-weight-bold has-text-warning'>No Posts Yet...</h3>
-
-
         : posts.map(post => {
             return (
                 <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
@@ -179,6 +193,7 @@ const PostList = (props) => {
             </div>
     );
 };
+
 const App = () => {
     const [reloadPosts, setReloadPosts] = useState(false);
     const [showPopup, setShowPopup] = useState(false);
@@ -192,7 +207,6 @@ const App = () => {
                     showPopup={showPopup}
                     closePopup={() => setShowPopup(false)}
                     triggerReload={() => setReloadPosts(!reloadPosts)} />
-
             </div>
                 : null}
 

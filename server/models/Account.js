@@ -23,9 +23,8 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric'
 });
 
-/* Our schema defines the data we will store. A username (string of alphanumeric
-   characters), a password (actually the hashed version of the password created
-   by bcrypt), and the created date.
+/* 
+  holds username, password, date of account creation, and array of users followed 
 */
 const AccountSchema = new mongoose.Schema({
   username: {

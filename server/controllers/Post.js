@@ -12,6 +12,7 @@ const feedPage = async (req, res) => {
     return res.render('feed');
 }
 
+//controls creation of a post
 const makePost = async (req, res) => {
     if (!req.body.title || !req.body.rank || !req.body.artist) {
         return res.status(400).json({ error: 'Both song title, artist, and ranking are required!' });
@@ -49,10 +50,11 @@ const makePost = async (req, res) => {
     }
 }
 
+//retrieves all of a user's posts
 const getPosts = async (req, res) => {
     try {
         const query = { owner: req.session.account._id };
-        const docs = await Post.find(query).select('title artist rank desc date username').lean().exec();
+        const docs = await Post.find(query).select('title artist rank desc date username owner').lean().exec();
         return res.json({ posts: docs });
     } catch (err) {
         console.log(err);
@@ -60,9 +62,9 @@ const getPosts = async (req, res) => {
     }
 };
 
+//retrieves all of a user's feed (posts from accounts they follow)
 const getFeed = async (req, res) => {
     try {
-        
         const myAccount = await Account.findById(req.session.account._id);
         console.log('myAccount',myAccount);
 

@@ -9,6 +9,10 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
     year: 'numeric'
 });
 
+/*
+    holds song title/artist, ranking, description (opt), owner(id of user),
+    username of user, and date of post creation
+*/
 const PostSchema = new mongoose.Schema({
     title: {
         type: String,
@@ -42,7 +46,6 @@ const PostSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true,
-
     }
 });
 

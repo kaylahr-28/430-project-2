@@ -207,9 +207,6 @@ h4 {
     width: 25px
 }
 
-.songTitleRank,
-.songUserDate {}
-
 .songRankStar {
     align-items: center;
 }
@@ -235,7 +232,6 @@ img.postImg {
     border: 2px solid #8CFFDA;
     border-radius: 20px;
       box-shadow: 4px 5px 10px rgba(47, 186, 142, 0.5);
-  
 }
 
 /*div holding all post elements*/

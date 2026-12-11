@@ -1,3 +1,6 @@
+/**
+ * users: component for users page. shows list of users and gives option to follow/unfollow
+ */
 const helper = require('./helper.js');
 const React = require('react');
 const { useState, useEffect } = React;
@@ -10,6 +13,7 @@ document.querySelector('.errorClose')?.addEventListener('click', () => {
      helper.hideModal('.errorContainer');
 });
 
+//called on follow btn click, passes id of (un)followed user to helper function
 const handleFollow = (e, onFollowClick, id) => {
     let targetId = id;
     e.preventDefault();
@@ -19,21 +23,24 @@ const handleFollow = (e, onFollowClick, id) => {
     return false;
 }
 
-const UserHeader = (props) => {
-    return (
-        <h1 className='has-text-warning is-size-3 has-text-weight-bold'>All Users</h1>
-    );
-};
-
+/**
+ * FollowButton: dynamically changes state based on whether
+ * user is followed or unfollowed.
+ * @param {*} props 
+ * @returns 
+ */
 const FollowButton = (props) => {
     const [isFollowed, setIsFollowed] = useState(false);
     const [btnVal, setBtnVal] = useState('Follow')
+    //change text based on follow state
     useEffect(() => {
         if (isFollowed) setBtnVal("Unfollow"); else setBtnVal("Follow");
 
     }, [isFollowed])
- // Fetch saved state from MongoDB whenever page loads
+
+ // fetch saved state from mongo whenever page loads
   useEffect(() => {
+    //dont run if this prop isnt properly loaded in yet
      if (!props.targetId) return;
     const followStatus = async () => {
             const response = await fetch(`/checkFollow/${props.targetId}`);
@@ -48,6 +55,11 @@ const FollowButton = (props) => {
     )
 }
 
+/**
+ * UserList: generates list of divs for each user
+ * @param {*} props 
+ * @returns 
+ */
 const UserList = (props) => {
     const [users, setUsers] = useState([]);
     const [following, setFollowing] = useState([]);
@@ -60,17 +72,16 @@ const UserList = (props) => {
     }
 
     useEffect(() => {
-        //socket.connect();
 
         //change trigger reload whenever event is sent
         socket.on('data_changed', props.triggerReload);
 
         return () => {
             socket.off('data_changed', props.triggerReload);
-            //  socket.disconnect();
         };
     }, []);
 
+    //fetches data on all users and current user's follow list from server
     useEffect(() => {
         const loadUsersFromServer = async () => {
             const myRes = await fetch('/getSelf');
@@ -81,20 +92,16 @@ const UserList = (props) => {
             const response = await fetch('/getUsers');
             const data = await response.json();
             setUsers(data.users);
-
         };
         loadUsersFromServer();
     }, [props.reloadUsers]);
 
     useEffect(() => {
-        //socket.connect();
-
         //change trigger reload whenever event is sent
         socket.on('data_changed', props.triggerReload);
 
         return () => {
             socket.off('data_changed', props.triggerReload);
-            //  socket.disconnect();
         };
     }, []);
 
@@ -117,10 +124,8 @@ const UserList = (props) => {
                     <h4>Joined {formatDate(user.dateCreated)}</h4>
                 </div>
                 {/* pass target id to follow btn*/}
-
                 <FollowButton
                 targetId={user._id} />
-
             </div></form >
         );
     });
@@ -144,7 +149,7 @@ const App = () => {
     const [reloadUsers, setReloadUsers] = useState(false);
     return (
         <div className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center my-3'>
-            <UserHeader />
+                   <h1 className='has-text-warning is-size-3 has-text-weight-bold'>All Users</h1>
             <div id='posts'>
                 <UserList
                     triggerReload={() => setReloadUsers(!reloadUsers)}
