@@ -61,11 +61,6 @@ const controlFollow = async (req, res) => {
         console.log('user:', user);
         console.log('myAccount:', myAccount);
 
-        //making sure theyre all mongo objectids
-        const following = myAccount.following.map(
-            (id) => new mongoose.Types.ObjectId(String(id)));
-
-
         //if im already following user, unfollow
         if (myAccount.following.includes(user)) {
             myAccount.following.pull(user);
