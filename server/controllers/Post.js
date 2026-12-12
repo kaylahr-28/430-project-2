@@ -5,13 +5,13 @@ const mongoose = require('mongoose');
 
 
 const makerPage = async (req, res) => {
-    return res.render('app',{
+    return res.render('app', {
         username: req.session.account.username
     });
 };
 
 const feedPage = async (req, res) => {
-    return res.render('feed',{
+    return res.render('feed', {
         username: req.session.account.username
     });
 }
@@ -35,16 +35,18 @@ const makePost = async (req, res) => {
 
     try {
         const newPost = new Post(postData);
-         const io = req.app.get('io');
+        const io = req.app.get('io');
         await newPost.save();
         io.emit('data_changed', newPost);
-        return res.status(201).json({ owner: newPost.owner,
-            title: newPost.title, 
-            artist: newPost.artist, 
-            rank: newPost.rank, 
-            desc: newPost.desc ? newPost.desc : '', 
-            date: newPost.date, 
-            username:newPost.username });
+        return res.status(201).json({
+            owner: newPost.owner,
+            title: newPost.title,
+            artist: newPost.artist,
+            rank: newPost.rank,
+            desc: newPost.desc ? newPost.desc : '',
+            date: newPost.date,
+            username: newPost.username
+        });
     } catch (err) {
         console.log(err);
         if (err.code === 11000) {
@@ -70,15 +72,15 @@ const getPosts = async (req, res) => {
 const getFeed = async (req, res) => {
     try {
         const myAccount = await Account.findById(req.session.account._id);
-        console.log('myAccount',myAccount);
+        console.log('myAccount', myAccount);
 
         //making sure theyre all mongo objectids
-       const following = myAccount.following.map( 
-         (id) => new mongoose.Types.ObjectId(String(id)));
+        const following = myAccount.following.map(
+            (id) => new mongoose.Types.ObjectId(String(id)));
 
         //find all posts made by users in the following array
-       const docs = await Post.find({ owner: { $in: following } }).sort({ createdAt: -1 }).lean().exec();
-      
+        const docs = await Post.find({ owner: { $in: following } }).sort({ createdAt: -1 }).lean().exec();
+
         return res.json({ feed: docs });
     } catch (err) {
         console.log(err);

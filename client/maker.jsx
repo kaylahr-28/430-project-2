@@ -8,7 +8,7 @@ const { createRoot } = require('react-dom/client');
 const { Ad } = require('./Ad.jsx');
 
 document.querySelector('.errorClose')?.addEventListener('click', () => {
-     helper.hideModal('.errorContainer');
+    helper.hideModal('.errorContainer');
 });
 
 //called on form submit
@@ -58,7 +58,6 @@ const PostForm = (props) => {
             helper?.showModal('#postOverlay');
         } else {
             helper?.hideModal('#postOverlay');
-
         }
     }, [props.showPopup]);
 
@@ -66,7 +65,6 @@ const PostForm = (props) => {
         <div id="postOverlay" className='modal'>
             <div class="modal-background"></div>
             <div id='postContentClose' className='modal-content p-4 is-flex is-flex-direction-column is-justify-content-center is-align-items-center' onClick={(e) => e.stopPropagation()}>
-
                 <form id='postForm'
                     onSubmit={(e) => handlePost(e, props.triggerReload, props.closePopup)}
                     name='postForm'
@@ -111,14 +109,7 @@ const PostForm = (props) => {
     );
 };
 
-/**
- * PostList: generates list of divs for each post created by the user
- * @param {*} props 
- * @returns 
- */
-const PostList = (props) => {
-    const [posts, setPosts] = useState(props.posts);
-
+const PostNode = (props) => {
     const formatDate = (date) => {
         const dateFormat = new Intl.DateTimeFormat('en-US', {
             month: 'long',
@@ -127,6 +118,39 @@ const PostList = (props) => {
         });
         return dateFormat.format(date);
     }
+
+    //do not show post info if it isnt supposed to be in this user's feed
+    // if (!isFeed)return null;
+
+    return (
+        <div key={props._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
+            <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
+                <h3 className='songTitle is-size-3 has-text-weight-bold'>{props.title} by {props.artist}</h3>
+                <div className='songRankStar is-flex is-flex-direction-row'>
+                    <h3 className='songRank is-size-3 is-flex is-flex-direction-row is-align-items-center'>{props.rank}/5</h3>
+                    <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3' />
+                </div>
+            </div>
+            {/**if a description was given, add it to display */}
+            {props.desc ? <p className='songDesc is-size-4'>{props.desc}</p> : <></>}
+            <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
+                <div className='is-flex is-flex-direction-row is-align-items-center'> <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
+                    <h4 className='p-3 has-text-weight-bold has-text-primary'>{props.username}</h4>
+                </div>
+                <h4 className='is-size-5 has-text-primary'>{formatDate(props.dateCreated)}</h4>
+            </div>
+        </div>
+
+    );
+}
+
+/**
+ * PostList: generates list of divs for each post created by the user
+ * @param {*} props 
+ * @returns 
+ */
+const PostList = (props) => {
+    const [posts, setPosts] = useState(props.posts);
 
     //open and close create post popup
     useEffect(() => {
@@ -153,25 +177,15 @@ const PostList = (props) => {
         <h3 className='emptyPosts has-text-weight-bold has-text-primary mb-6'>No Posts Yet...</h3>
         : posts.map(post => {
             return (
-                <div key={post._id} className='post is-flex is-flex-direction-column is-justify-content-center has-background-info p-3 has-text-warning'>
-                    <div class='songTitleRank is-flex is-flex-direction-row is-justify-content-space-between'>
-                        <h3 className='songTitle is-size-3 has-text-weight-bold'>{post.title} - {post.artist}</h3>
-                        <div className='is-flex is-flex-direction-row songRankStar'>
-                            <h3 className='songRank is-size-3 pl-3 has-text-link has-text-right'>{post.rank}</h3>
-                            <img src='/assets/img/star-solid.svg' alt='star' className='starSvg pl-3 mx-1 mt-1' />
-                        </div>
-                    </div>
-                    {/**if a description was given, add it to display */}
-                    {post.desc ? <p className='songDesc is-size-4'>{post.desc}</p> : <></>}
-                    <div class='songUserDate is-flex is-flex-direction-row is-align-items-center is-justify-content-space-between mt-4'>
-                        <div className='is-flex is-flex-direction-row is-align-items-center'>
-                            <img src='/assets/img/musicnote.png' alt='music note' className='postImg' />
-                            <h4 className='p-3 has-text-weight-bold is-size-5 has-text-primary'>{post.username}</h4>
-                        </div>
-                        <h4 className='is-size-6 has-text-primary'>{formatDate(post.dateCreated)}</h4>
-                    </div>
-                </div>
-
+                <PostNode
+                    _id={post._id}
+                    title={post.title}
+                    artist={post.artist}
+                    rank={post.rank}
+                    desc={post.desc}
+                    dateCreated={post.dateCreated}
+                    username={post.username}
+                />
             );
         })
 

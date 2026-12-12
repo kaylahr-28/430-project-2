@@ -7,13 +7,13 @@ const loginPage = (req, res) => {
 };
 
 const usersPage = async (req, res) => {
-    return res.render('users',{
+    return res.render('users', {
         username: req.session.account.username
     });
 }
 
 const settingsPage = async (req, res) => {
-    return res.render('settings',{
+    return res.render('settings', {
         username: req.session.account.username
     });
 }
@@ -59,8 +59,8 @@ const controlFollow = async (req, res) => {
         //keep as object id
         const user = req.body.targetId;
         const myAccount = await Account.findById(req.session.account._id);
-       // console.log('user:', user);
-       // console.log('myAccount:', myAccount);
+        // console.log('user:', user);
+        // console.log('myAccount:', myAccount);
 
         //if im already following user, unfollow
         if (myAccount.following.includes(user)) {
@@ -73,7 +73,7 @@ const controlFollow = async (req, res) => {
         const io = req.app.get('io');
 
         await myAccount.save();
-       // console.log(myAccount);
+        // console.log(myAccount);
 
         // Broadcast change to all connected React clients
         io.emit('data_changed', myAccount.following);
@@ -88,7 +88,7 @@ const controlFollow = async (req, res) => {
 //checks if a user is in the following array. if so, returns isFollowed: true. otherwise false
 const checkFollow = async (req, res) => {
     try {
-       // console.log(req.params.targetId);
+        // console.log(req.params.targetId);
         const user = mongoose.Types.ObjectId.createFromHexString(req.params.targetId);
         const myAccount = await Account.findOne({ _id: req.session.account._id });
         if (myAccount.following.includes(user)) {
@@ -146,13 +146,13 @@ const signup = async (req, res) => {
         return res.status(400).json({ error: 'Passwords do not match!' });
     }
 
-     if (pass.length <8 ||pass.length>24){
-              return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
+    if (pass.length < 8 || pass.length > 24) {
+        return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
     }
 
 
-     if (username.length <3 ||username.length>24){
-              return res.status(400).json({ error: 'Username must be between 3-24 characters!' });
+    if (username.length < 3 || username.length > 24) {
+        return res.status(400).json({ error: 'Username must be between 3-24 characters!' });
     }
 
     try {
@@ -185,9 +185,8 @@ const changePass = async (req, res) => {
         return res.status(400).json({ error: 'Passwords do not match!' });
     }
 
-    if (pass.length <8 ||pass.length>24){
-              return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
-  
+    if (pass.length < 8 || pass.length > 24) {
+        return res.status(400).json({ error: 'Password must be between 8-24 characters!' });
     }
 
     try {

@@ -65,7 +65,7 @@ const LoginWindow = (props) => {
             method="POST"
             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
             <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Login</h2>
-            <p>Don't have an account? <button id='signupButton' onClick={props.setLoginFalse} className='navlink has-text-link is-underlined'>Sign Up</button></p>
+            <p className='mb-3'>Don't have an account? <button id='signupButton' onClick={props.setLoginFalse} className='navlink has-text-link is-underlined'>Sign Up</button></p>
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='username'>Username </label>
                 <input className='control' id='user' type='text' name='username' placeholder='username' />
@@ -88,7 +88,7 @@ const SignupWindow = (props) => {
             method="POST"
             className='is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-background-danger p-3 mainForm'>
             <h2 className='is-size-3 has-text-weight-bold has-text-warning p-3'>Sign Up</h2>
-            <p>Already have an account? <button id='loginButton' onClick={props.setLoginTrue} className='navlink has-text-link is-underlined'>Log In</button></p>
+            <p className='mb-3'>Already have an account? <button id='loginButton' onClick={props.setLoginTrue} className='navlink has-text-link is-underlined'>Log In</button></p>
 
             <div className='field'>
                 <label className='label has-text-warning' htmlFor='username'>Username </label>
